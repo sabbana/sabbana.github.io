@@ -15,8 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&amp;family=Space+Grotesk:wght@400..700&amp;display=swap">
-  <link rel="stylesheet" href="styles.css?v=portfolio">
-  <script src="main.js?v=portfolio" defer></script>
+  <link rel="stylesheet" href="styles.css?v=interactions">
+  <script src="main.js?v=interactions" defer></script>
   <title>Sabbana Azmi — Technical Lead &amp; Software Engineer</title>
 </head>
 <body id="atas">
@@ -105,8 +105,14 @@
         </div>
         <p class="body-copy">Hospitality systems, engineering initiatives, and product concepts. Project visuals are conceptual illustrations.</p>
       </div>
-      <div class="project-list">
-        <article class="project project-featured" aria-labelledby="padma-title" data-reveal>
+      <div class="project-filters" role="group" aria-label="Filter projects" hidden>
+        <button type="button" data-filter="all" aria-pressed="true" aria-controls="project-list">All work</button>
+        <button type="button" data-filter="hospitality" aria-pressed="false" aria-controls="project-list">Hospitality</button>
+        <button type="button" data-filter="engineering" aria-pressed="false" aria-controls="project-list">Engineering initiatives</button>
+      </div>
+      <p class="visually-hidden" id="project-results" role="status"></p>
+      <div class="project-list" id="project-list" data-filter="all">
+        <article class="project project-featured" aria-labelledby="padma-title" data-category="hospitality" data-reveal>
           <figure class="project-image" data-parallax>
             <img src="assets/projects/padma.webp" width="640" height="430" alt="A laptop and phone displaying a hotel booking concept on a resort terrace" loading="lazy" decoding="async">
           </figure>
@@ -121,7 +127,7 @@
             </details>
           </div>
         </article>
-        <article class="project" aria-labelledby="analytics-title" data-reveal>
+        <article class="project" aria-labelledby="analytics-title" data-category="engineering" data-reveal>
           <figure class="project-image" data-parallax>
             <img src="assets/projects/analytics.webp" width="640" height="430" alt="An analytics dashboard on a desktop monitor" loading="lazy" decoding="async">
           </figure>
@@ -136,7 +142,7 @@
             </details>
           </div>
         </article>
-        <article class="project" aria-labelledby="bvcs-title" data-reveal>
+        <article class="project" aria-labelledby="bvcs-title" data-category="engineering" data-reveal>
           <figure class="project-image" data-parallax>
             <img src="assets/projects/bvcs.webp" width="640" height="430" alt="A data center aisle with rows of server racks" loading="lazy" decoding="async">
           </figure>
@@ -151,7 +157,7 @@
             </details>
           </div>
         </article>
-        <article class="project" aria-labelledby="inventory-title" data-reveal>
+        <article class="project" aria-labelledby="inventory-title" data-category="engineering" data-reveal>
           <figure class="project-image" data-parallax>
             <img src="assets/projects/inventory.webp" width="640" height="430" alt="An inventory tablet in a warehouse aisle" loading="lazy" decoding="async">
           </figure>
@@ -165,7 +171,7 @@
             </details>
           </div>
         </article>
-        <article class="project" aria-labelledby="poskey-title" data-reveal>
+        <article class="project" aria-labelledby="poskey-title" data-category="hospitality" data-reveal>
           <figure class="project-image" data-parallax>
             <img src="assets/projects/poskey.webp" width="640" height="430" alt="A touchscreen point-of-sale terminal on a hospitality counter" loading="lazy" decoding="async">
           </figure>
@@ -180,7 +186,7 @@
             </details>
           </div>
         </article>
-        <article class="project" aria-labelledby="standards-title" data-reveal>
+        <article class="project" aria-labelledby="standards-title" data-category="engineering" data-reveal>
           <figure class="project-image" data-parallax>
             <img src="assets/projects/standards.webp" width="640" height="430" alt="Code on a laptop next to printed engineering notes" loading="lazy" decoding="async">
           </figure>

@@ -77,18 +77,59 @@ addEventListener('resize', scheduleScrollUpdate);
 reducedMotion.addEventListener('change', scheduleScrollUpdate);
 new ResizeObserver(scheduleScrollUpdate).observe(document.body);
 
+function animateEntrance(element, duration, delay = 0) {
+  if (reducedMotion.matches) return;
+
+  element.getAnimations().find(animation => animation.id === 'entrance')?.cancel();
+  element.animate([
+    { opacity: .48, transform: 'translateY(12px)' },
+    { opacity: 1, transform: 'translateY(0)' },
+  ], { id: 'entrance', duration, delay, fill: 'backwards', easing: 'cubic-bezier(.2,.7,.25,1)' });
+}
+
+reducedMotion.addEventListener('change', () => {
+  if (!reducedMotion.matches) return;
+
+  for (const animation of document.getAnimations()) {
+    if (animation.id === 'entrance') animation.cancel();
+  }
+});
+
 const reveals = new IntersectionObserver(entries => {
   for (const entry of entries) {
     if (!entry.isIntersecting) continue;
 
-    if (!reducedMotion.matches) {
-      entry.target.animate([
-        { opacity: .45, transform: 'translateY(14px)' },
-        { opacity: 1, transform: 'translateY(0)' },
-      ], { duration: 540, easing: 'cubic-bezier(.2,.7,.25,1)' });
-    }
+    animateEntrance(entry.target, 500);
     reveals.unobserve(entry.target);
   }
 }, { threshold: .14 });
 
 document.querySelectorAll('[data-reveal]').forEach(section => reveals.observe(section));
+
+const filters = document.querySelector('.project-filters');
+const filterButtons = [...filters.querySelectorAll('button')];
+const projectList = document.querySelector('#project-list');
+const projects = [...projectList.querySelectorAll('[data-category]')];
+const results = document.querySelector('#project-results');
+
+filters.hidden = false;
+filters.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button || button.getAttribute('aria-pressed') === 'true') return;
+
+  const filter = button.dataset.filter;
+  projectList.dataset.filter = filter;
+  filterButtons.forEach(option => option.setAttribute('aria-pressed', String(option === button)));
+
+  const visible = projects.filter(project => {
+    project.hidden = filter !== 'all' && project.dataset.category !== filter;
+    return !project.hidden;
+  });
+  visible.forEach((project, index) => {
+    reveals.unobserve(project);
+    animateEntrance(project, 340, Math.min(index, 3) * 35);
+  });
+
+  results.textContent = 'Showing ' + visible.length + ' projects.';
+  scheduleScrollUpdate();
+});
