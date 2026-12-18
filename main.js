@@ -6,6 +6,7 @@ const links = [...navigation.querySelectorAll('a')];
 const sections = links.map(link => document.querySelector(link.hash));
 const header = document.querySelector('.header');
 const progress = document.querySelector('.progress');
+const projectImages = [...document.querySelectorAll('[data-parallax]')];
 
 function setMenu(open) {
   menu.hidden = !compact.matches;
@@ -46,6 +47,21 @@ function updateScroll() {
     if (index === active) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   });
+  updateParallax();
+}
+
+function updateParallax() {
+  if (reducedMotion.matches) return;
+
+  const viewport = innerHeight;
+  const visibleImages = projectImages
+    .map(frame => ({ frame, bounds: frame.getBoundingClientRect() }))
+    .filter(({ bounds }) => bounds.bottom > 0 && bounds.top < viewport);
+
+  for (const { frame, bounds } of visibleImages) {
+    const progress = (viewport - bounds.top) / (viewport + bounds.height);
+    frame.style.setProperty('--parallax', ((progress - .5) * 12).toFixed(2) + '%');
+  }
 }
 
 function scheduleScrollUpdate() {
@@ -58,6 +74,7 @@ function scheduleScrollUpdate() {
 updateScroll();
 addEventListener('scroll', scheduleScrollUpdate, { passive: true });
 addEventListener('resize', scheduleScrollUpdate);
+reducedMotion.addEventListener('change', scheduleScrollUpdate);
 new ResizeObserver(scheduleScrollUpdate).observe(document.body);
 
 const reveals = new IntersectionObserver(entries => {
