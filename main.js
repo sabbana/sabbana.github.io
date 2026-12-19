@@ -6,7 +6,6 @@ const links = [...navigation.querySelectorAll('a')];
 const sections = links.map(link => document.querySelector(link.hash));
 const header = document.querySelector('.header');
 const progress = document.querySelector('.progress');
-const projectImages = [...document.querySelectorAll('[data-parallax]')];
 
 const tagline = document.querySelector('.hero-tagline');
 
@@ -106,21 +105,6 @@ function updateScroll() {
     if (index === active) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   });
-  updateParallax();
-}
-
-function updateParallax() {
-  if (reducedMotion.matches) return;
-
-  const viewport = innerHeight;
-  const visibleImages = projectImages
-    .map(frame => ({ frame, bounds: frame.getBoundingClientRect() }))
-    .filter(({ bounds }) => bounds.bottom > 0 && bounds.top < viewport);
-
-  for (const { frame, bounds } of visibleImages) {
-    const progress = (viewport - bounds.top) / (viewport + bounds.height);
-    frame.style.setProperty('--parallax', ((progress - .5) * 12).toFixed(2) + '%');
-  }
 }
 
 function scheduleScrollUpdate() {
@@ -133,7 +117,6 @@ function scheduleScrollUpdate() {
 updateScroll();
 addEventListener('scroll', scheduleScrollUpdate, { passive: true });
 addEventListener('resize', scheduleScrollUpdate);
-reducedMotion.addEventListener('change', scheduleScrollUpdate);
 new ResizeObserver(scheduleScrollUpdate).observe(document.body);
 
 function animateEntrance(element, duration, delay = 0) {
@@ -170,27 +153,63 @@ const filterButtons = [...filters.querySelectorAll('button')];
 const projectList = document.querySelector('#project-list');
 const projects = [...projectList.querySelectorAll('[data-category]')];
 const results = document.querySelector('#project-results');
+const previous = document.querySelector('[data-slide="-1"]');
+const next = document.querySelector('[data-slide="1"]');
+let visibleProjects = projects;
 
-results.textContent = 'Showing ' + projects.length + ' projects.';
+function currentSlide() {
+  if (visibleProjects.length < 2) return 0;
+
+  const distance = visibleProjects[1].offsetLeft - visibleProjects[0].offsetLeft;
+  return Math.max(0, Math.min(visibleProjects.length - 1, Math.round(projectList.scrollLeft / distance)));
+}
+
+function updateSlideControls() {
+  const index = currentSlide();
+  const text = 'Project ' + (index + 1) + ' of ' + visibleProjects.length;
+  if (results.textContent !== text) results.textContent = text;
+  previous.setAttribute('aria-disabled', String(index === 0));
+  next.setAttribute('aria-disabled', String(index === visibleProjects.length - 1));
+}
+
+function showSlide(index) {
+  const slide = visibleProjects[index];
+  if (!slide) return;
+
+  projectList.scrollTo({ left: slide.offsetLeft, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+}
+
 document.querySelector('.portfolio-toolbar').hidden = false;
+updateSlideControls();
+previous.addEventListener('click', () => showSlide(currentSlide() - 1));
+next.addEventListener('click', () => showSlide(currentSlide() + 1));
+projectList.addEventListener('scroll', updateSlideControls, { passive: true });
+new ResizeObserver(updateSlideControls).observe(projectList);
+projectList.addEventListener('keydown', event => {
+  if (event.target !== projectList) return;
+
+  const index = currentSlide();
+  const destinations = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: visibleProjects.length - 1 };
+  if (!Object.hasOwn(destinations, event.key)) return;
+
+  event.preventDefault();
+  showSlide(destinations[event.key]);
+});
+
 filters.addEventListener('click', event => {
   const button = event.target.closest('button');
   if (!button || button.getAttribute('aria-pressed') === 'true') return;
 
   const filter = button.dataset.filter;
-  projectList.dataset.filter = filter;
   filterButtons.forEach(option => option.setAttribute('aria-pressed', String(option === button)));
 
-  const visible = projects.filter(project => {
+  visibleProjects = projects.filter(project => {
     project.hidden = filter !== 'all' && !project.dataset.category.split(' ').includes(filter);
     return !project.hidden;
   });
-  visible.forEach((project, index) => {
-    reveals.unobserve(project);
-    animateEntrance(project, 340, Math.min(index, 3) * 35);
-  });
-
-  results.textContent = 'Showing ' + visible.length + ' projects.';
+  projectList.scrollTo({ left: 0, behavior: 'auto' });
+  updateSlideControls();
+  animateEntrance(visibleProjects[0], 340);
   scheduleScrollUpdate();
 });
 
