@@ -45,37 +45,49 @@ language.addEventListener('click', () => {
 });
 
 const tagline = document.querySelector('.hero-tagline');
+const taglineText = tagline.textContent.trim();
+const typed = document.createElement('span');
+typed.className = 'tagline-typed';
+typed.setAttribute('aria-hidden', 'true');
 
-if (!reducedMotion.matches) {
-  const text = tagline.textContent.trim();
-  const typed = document.createElement('span');
-  typed.className = 'tagline-typed';
-  typed.setAttribute('aria-hidden', 'true');
-  tagline.append(typed);
-  tagline.classList.add('is-typing');
+let typingFrame;
+let typingPause;
 
-  const start = performance.now() + 240;
-  let frame;
+function typeTagline(delay = 0) {
+  typed.textContent = '';
+  const start = performance.now() + delay;
   let length = 0;
 
-  function typeTagline(now) {
-    const nextLength = Math.min(text.length, Math.max(0, Math.floor((now - start) / 47)));
+  function draw(now) {
+    const nextLength = Math.min(taglineText.length, Math.max(0, Math.floor((now - start) / 47)));
     if (nextLength !== length) {
       length = nextLength;
-      typed.textContent = text.slice(0, length);
+      typed.textContent = taglineText.slice(0, length);
     }
-    if (length < text.length) frame = requestAnimationFrame(typeTagline);
+
+    if (length < taglineText.length) typingFrame = requestAnimationFrame(draw);
+    else typingPause = setTimeout(typeTagline, 5000);
   }
 
-  frame = requestAnimationFrame(typeTagline);
-  reducedMotion.addEventListener('change', () => {
-    if (!reducedMotion.matches) return;
+  typingFrame = requestAnimationFrame(draw);
+}
 
-    cancelAnimationFrame(frame);
+function syncTaglineMotion() {
+  cancelAnimationFrame(typingFrame);
+  clearTimeout(typingPause);
+  if (reducedMotion.matches) {
     typed.remove();
     tagline.classList.remove('is-typing');
-  });
+    return;
+  }
+
+  tagline.append(typed);
+  tagline.classList.add('is-typing');
+  typeTagline(240);
 }
+
+syncTaglineMotion();
+reducedMotion.addEventListener('change', syncTaglineMotion);
 
 const puzzle = document.querySelector('.system-puzzle');
 const replay = puzzle.querySelector('.puzzle-replay');
