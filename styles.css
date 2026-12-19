@@ -202,14 +202,8 @@ h2 em { color: var(--blue); }
 .hero-art {
   display: flex;
   flex-direction: column;
-  gap: 1.3rem;
   min-height: 28rem;
   padding: 0 clamp(.2rem, 2vw, 1.5rem);
-}
-.puzzle-header {
-  color: #e1e4ff;
-  font-size: .84rem;
-  font-weight: 650;
 }
 .puzzle-board {
   --puzzle-cycle: 8s;
