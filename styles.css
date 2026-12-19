@@ -147,7 +147,7 @@ h2 em { color: var(--blue); }
   box-shadow: 0 1.5rem 4rem #0c102e9c;
   animation: enter .8s .08s var(--ease) both;
 }
-.architecture-header {
+.puzzle-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -157,7 +157,7 @@ h2 em { color: var(--blue); }
   font-size: .84rem;
   font-weight: 650;
 }
-.architecture-replay {
+.puzzle-replay {
   min-height: 44px;
   padding: .35rem .65rem;
   border: 1px solid #a8afe068;
@@ -167,98 +167,98 @@ h2 em { color: var(--blue); }
   font-size: .76rem;
   cursor: pointer;
 }
-.architecture-replay:hover { background: #3c4781; }
-.architecture-replay span { margin-left: .2rem; }
-.architecture-flow {
-  --architecture-line: #929adea1;
-  --architecture-pulse: #cdd2ff;
+.puzzle-replay:hover { background: #3c4781; }
+.puzzle-replay span { margin-left: .2rem; }
+.puzzle-board {
+  --puzzle-gap: 3px;
+  --puzzle-notch: clamp(.78rem, 2vw, 1.13rem);
+  --puzzle-tab: calc(var(--puzzle-notch) - var(--puzzle-gap));
   display: grid;
-  align-content: center;
-  justify-items: center;
-  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--puzzle-gap);
+  width: min(100% - 2.6rem, 20rem);
+  aspect-ratio: 1.22;
   margin: auto;
-  padding-bottom: .5rem;
-  color: #eef0ff;
+  color: #141a37;
 }
-.architecture-node {
+.puzzle-piece {
+  position: relative;
   display: grid;
   place-items: center;
-  min-height: 2.55rem;
-  padding: .4rem .65rem;
-  border: 1px solid #929ade92;
-  border-radius: .6rem;
-  background: #20294f;
-  font-size: clamp(.73rem, 1.3vw, .9rem);
-  font-weight: 650;
+  min-width: 0;
+  isolation: isolate;
+  font: 650 clamp(.82rem, 1.55vw, 1.12rem)/1.15 var(--display);
+  letter-spacing: -.02em;
   text-align: center;
 }
-.architecture-gateway {
-  min-width: min(100%, 9rem);
-  border-color: #aab4ff;
-  background: #404d8f;
-  color: #fff;
-}
-.architecture-data { background: #17244c; }
-.architecture-wire {
-  position: relative;
-  width: 1px;
-  height: clamp(1rem, 3vw, 2rem);
-  background: var(--architecture-line);
-}
-.architecture-wire::after {
+.puzzle-piece::before, .puzzle-piece::after {
   position: absolute;
-  top: 0;
-  left: 50%;
-  width: 6px;
-  height: 6px;
-  translate: -50% 0;
+  z-index: -1;
+  background: var(--piece-color);
+  content: "";
+}
+.puzzle-piece::before {
+  inset: 0;
+  border-radius: var(--piece-corner);
+  mask-image: radial-gradient(circle at var(--socket), transparent var(--puzzle-notch), #000 calc(var(--puzzle-notch) + .5px));
+}
+.puzzle-piece::after {
+  top: var(--tab-top);
+  left: var(--tab-left);
+  width: calc(2 * var(--puzzle-tab));
+  aspect-ratio: 1;
   border-radius: 50%;
-  background: var(--architecture-pulse);
-  box-shadow: 0 0 .85rem var(--architecture-pulse);
-  opacity: 0;
-  content: "";
+  translate: -50% -50%;
 }
-.architecture-services {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(.3rem, 1.7vw, .75rem);
-  width: 100%;
-  padding-top: 1rem;
+.puzzle-clients {
+  --piece-color: #d9e1ff;
+  --piece-corner: .85rem 0 0 0;
+  --socket: 50% 100%;
+  --tab-top: 50%;
+  --tab-left: calc(100% + var(--puzzle-gap));
+  --piece-entry: -18% -20%;
+  --piece-angle: -7deg;
 }
-.architecture-services::before {
-  position: absolute;
-  top: 0;
-  inset-inline: calc((100% - 2 * clamp(.3rem, 1.7vw, .75rem)) / 6);
-  height: 1px;
-  background: var(--architecture-line);
-  content: "";
+.puzzle-gateway {
+  --piece-color: #a69bf2;
+  --piece-corner: 0 .85rem 0 0;
+  --socket: 0 50%;
+  --tab-top: calc(100% + var(--puzzle-gap));
+  --tab-left: 50%;
+  --piece-entry: 18% -20%;
+  --piece-angle: 7deg;
+  --piece-delay: .29s;
 }
-.architecture-services .architecture-node { position: relative; padding-inline: .18rem; }
-.architecture-services .architecture-node::before {
-  position: absolute;
-  top: -1rem;
-  left: 50%;
-  width: 1px;
-  height: 1rem;
-  background: var(--architecture-line);
-  content: "";
+.puzzle-data {
+  --piece-color: #c2e3e2;
+  --piece-corner: 0 0 0 .85rem;
+  --socket: 100% 50%;
+  --tab-top: calc(-1 * var(--puzzle-gap));
+  --tab-left: 50%;
+  --piece-entry: -18% 20%;
+  --piece-angle: 7deg;
+  --piece-delay: .59s;
 }
-.architecture.is-playing .architecture-wire::after {
-  animation: architecture-pulse .62s ease-in-out var(--flow-delay, .12s) both;
+.puzzle-services {
+  --piece-color: #a6baf7;
+  --piece-corner: 0 0 .85rem 0;
+  --socket: 50% 0;
+  --tab-top: 50%;
+  --tab-left: calc(-1 * var(--puzzle-gap));
+  --piece-entry: 18% 20%;
+  --piece-angle: -7deg;
+  --piece-delay: .44s;
 }
-.gateway-wire { --flow-delay: .86s; }
-.data-wire { --flow-delay: 1.82s; }
-.architecture.is-playing .architecture-gateway { animation: architecture-node-pulse .85s ease-out .56s; }
-.architecture.is-playing .architecture-services .architecture-node { animation: architecture-node-pulse .9s ease-out 1.38s; }
-.architecture.is-playing .architecture-data { animation: architecture-node-pulse .9s ease-out 2.32s; }
-@keyframes architecture-pulse {
-  0% { top: 0; opacity: 0; }
-  18%, 75% { opacity: 1; }
-  100% { top: 100%; opacity: 0; }
+.system-puzzle.is-playing .puzzle-piece {
+  animation: puzzle-connect .76s cubic-bezier(.22, .75, .25, 1) var(--piece-delay, .14s) both;
 }
-@keyframes architecture-node-pulse {
-  35% { border-color: var(--architecture-pulse); box-shadow: 0 0 1rem #aeb8ff73; }
+.system-puzzle.is-playing .puzzle-board { animation: puzzle-connected .65s ease-out 1.35s; }
+@keyframes puzzle-connect {
+  from { translate: var(--piece-entry); rotate: var(--piece-angle); opacity: .55; }
+  to { translate: 0 0; rotate: 0deg; opacity: 1; }
+}
+@keyframes puzzle-connected {
+  35% { filter: drop-shadow(0 0 1.05rem #b1bbff79); }
 }
 @keyframes enter { from { opacity: 0; transform: translateY(20px); } }
 
@@ -490,6 +490,7 @@ h2 { font-size: clamp(2.75rem, 6vw, 5.4rem); line-height: .99; margin-top: .65re
   .role-list { grid-template-columns: 1fr; margin-top: 1.5rem; }
   .role-list > div, .role-list > div:nth-child(n + 4) { grid-column: auto; }
   .hero-art { width: 100%; max-width: 32rem; min-height: 0; }
+  .puzzle-board { margin-block: .6rem 1.1rem; }
   .header-inner { position: relative; flex-wrap: wrap; gap: .6rem; }
   nav { flex-wrap: wrap; gap: .5rem clamp(.65rem, 3vw, 1.25rem); width: 100%; padding-bottom: 1rem; }
   .menu-button[aria-expanded="true"] + nav {

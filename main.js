@@ -41,25 +41,25 @@ if (!reducedMotion.matches) {
   });
 }
 
-const architecture = document.querySelector('.architecture');
-const replay = architecture.querySelector('.architecture-replay');
+const puzzle = document.querySelector('.system-puzzle');
+const replay = puzzle.querySelector('.puzzle-replay');
 
-function playArchitecture() {
-  architecture.classList.remove('is-playing');
+function playPuzzle() {
+  puzzle.classList.remove('is-playing');
   // Flush the class removal so repeated clicks restart the CSS timeline.
-  void architecture.offsetWidth;
-  architecture.classList.add('is-playing');
+  void puzzle.offsetWidth;
+  puzzle.classList.add('is-playing');
 }
 
-function syncArchitectureMotion() {
+function syncPuzzleMotion() {
   replay.hidden = reducedMotion.matches;
-  if (reducedMotion.matches) architecture.classList.remove('is-playing');
-  else playArchitecture();
+  if (reducedMotion.matches) puzzle.classList.remove('is-playing');
+  else playPuzzle();
 }
 
-syncArchitectureMotion();
-replay.addEventListener('click', playArchitecture);
-reducedMotion.addEventListener('change', syncArchitectureMotion);
+syncPuzzleMotion();
+replay.addEventListener('click', playPuzzle);
+reducedMotion.addEventListener('change', syncPuzzleMotion);
 
 function setMenu(open) {
   menu.hidden = !compact.matches;
