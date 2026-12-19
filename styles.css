@@ -267,3 +267,111 @@ h2 { font-size: clamp(2.5rem, 5.6vw, 5rem); line-height: 1; margin-top: .85rem; 
   .button:active, .button:hover, .button:is(:hover, :focus-visible) span, .hero-art:hover img, .project-image img { transform: none; }
   .project:hover .project-image img { scale: none; }
 }
+
+.project-open {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 1.15rem;
+  padding: .55rem 0 .1rem;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: transparent;
+  text-align: left;
+  font-size: .89rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color .2s ease;
+}
+.project-open span {
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  transition: background-color .2s var(--ease), border-color .2s var(--ease);
+}
+.project-open:is(:hover, :focus-visible) { color: var(--blue); }
+.project-open:is(:hover, :focus-visible) span { border-color: #b6b8d8; background: #e9e9f5; }
+
+body:has(.project-dialog[open]) { overflow: hidden; }
+.project-dialog {
+  width: min(58rem, calc(100% - 2rem));
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #6672ac;
+  border-radius: .9rem;
+  background: #181d42;
+  color: #f6f5f0;
+  box-shadow: 0 25px 80px #080b23a6;
+}
+.project-dialog[open] { animation: project-dialog-in .28s var(--ease) both; }
+.project-dialog::backdrop { background: #0b0e25cc; }
+.project-dialog[open]::backdrop { animation: project-dialog-backdrop .26s ease-out both; }
+.project-dialog-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+  height: 0;
+}
+.project-dialog-close {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin: .7rem;
+  padding: 0;
+  border: 1px solid #a8b0df;
+  border-radius: 50%;
+  background: #181d42;
+  color: white;
+  font-size: 1.55rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color .2s ease;
+}
+.project-dialog-close:hover { background: #3a4384; }
+.project-dialog-close:focus-visible { outline-offset: 3px; }
+.project-dialog-layout { display: grid; grid-template-columns: 1.1fr 1fr; }
+.project-dialog-visual { position: relative; min-height: 26rem; background: #111630; }
+.project-dialog-visual img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.project-dialog[open] .project-dialog-visual img { animation: project-image-reveal .65s var(--ease) both; }
+.project-dialog-copy { align-self: center; padding: clamp(1.4rem, 4vw, 3.25rem); }
+.project-dialog-copy .project-status { color: #bdc7ff; }
+.project-dialog-copy h2 { margin: .55rem 0 1rem; font-size: clamp(1.9rem, 4vw, 3rem); }
+.project-dialog-detail { margin-top: .85rem; color: #cfd4eb; }
+.project-dialog-tags .tags { margin-top: 1.15rem; }
+.project-dialog-tags li { border-color: #6974a9; }
+.project-dialog[open] .project-dialog-copy > * {
+  animation: project-copy-in .45s var(--ease) var(--project-delay, .16s) both;
+}
+.project-dialog-copy h2 { --project-delay: .22s; }
+.project-dialog-overview { --project-delay: .28s; }
+.project-dialog-detail { --project-delay: .34s; }
+.project-dialog-tags { --project-delay: .4s; }
+@keyframes project-dialog-in { from { opacity: 0; translate: 0 8px; } }
+@keyframes project-dialog-backdrop { from { opacity: 0; } }
+@keyframes project-image-reveal { from { clip-path: inset(0 0 92% 0); } to { clip-path: inset(0); } }
+@keyframes project-copy-in { from { opacity: 0; translate: 0 10px; } }
+
+@media (max-width: 640px) {
+  .project-dialog-layout { grid-template-columns: 1fr; }
+  .project-dialog-visual { min-height: 0; height: min(53vw, 35dvh); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-dialog[open]::backdrop { animation: none; }
+}

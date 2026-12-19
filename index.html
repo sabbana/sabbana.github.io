@@ -15,8 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&amp;family=Space+Grotesk:wght@400..700&amp;display=swap">
-  <link rel="stylesheet" href="styles.css?v=work-history">
-  <script src="main.js?v=work-history" defer></script>
+  <link rel="stylesheet" href="styles.css?v=project-reveal">
+  <script src="main.js?v=project-reveal" defer></script>
   <title>Sabbana Azmi — Technical Lead &amp; Software Engineer</title>
 </head>
 <body id="atas">
@@ -316,6 +316,22 @@
       </div>
     </section>
   </main>
+
+  <dialog class="project-dialog" id="project-dialog" aria-labelledby="project-dialog-title">
+    <div class="project-dialog-toolbar">
+      <button type="button" class="project-dialog-close" aria-label="Close project details" autofocus>×</button>
+    </div>
+    <div class="project-dialog-layout">
+      <div class="project-dialog-visual"></div>
+      <div class="project-dialog-copy">
+        <p class="project-status"></p>
+        <h2 id="project-dialog-title"></h2>
+        <p class="project-dialog-overview"></p>
+        <p class="project-dialog-detail"></p>
+        <div class="project-dialog-tags"></div>
+      </div>
+    </div>
+  </dialog>
 
   <footer class="container footer">
     <p>© Sabbana Azmi</p>

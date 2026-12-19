@@ -133,3 +133,52 @@ filters.addEventListener('click', event => {
   results.textContent = 'Showing ' + visible.length + ' projects.';
   scheduleScrollUpdate();
 });
+
+const projectDialog = document.querySelector('#project-dialog');
+
+if (typeof projectDialog.showModal === 'function') {
+  const dialogVisual = projectDialog.querySelector('.project-dialog-visual');
+  const dialogStatus = projectDialog.querySelector('.project-status');
+  const dialogTitle = projectDialog.querySelector('#project-dialog-title');
+  const dialogOverview = projectDialog.querySelector('.project-dialog-overview');
+  const dialogDetail = projectDialog.querySelector('.project-dialog-detail');
+  const dialogTags = projectDialog.querySelector('.project-dialog-tags');
+  let opener;
+
+  for (const project of projects) {
+    const details = project.querySelector('.project-details');
+    const title = project.querySelector('h3');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'project-open';
+    button.setAttribute('aria-haspopup', 'dialog');
+    button.setAttribute('aria-controls', 'project-dialog');
+    button.setAttribute('aria-label', 'Project details: ' + title.textContent);
+    button.innerHTML = 'Project details <span aria-hidden="true">↗</span>';
+
+    button.addEventListener('click', () => {
+      const visual = project.querySelector('.project-image img').cloneNode();
+      const tags = project.querySelector('.tags');
+      visual.loading = 'eager';
+      dialogVisual.replaceChildren(visual);
+      dialogStatus.textContent = project.querySelector('.project-status').textContent;
+      dialogTitle.textContent = title.textContent;
+      dialogOverview.textContent = project.querySelector('.project-overview').textContent;
+      dialogDetail.textContent = details.querySelector('p').textContent;
+      dialogTags.replaceChildren(...(tags ? [tags.cloneNode(true)] : []));
+
+      opener = button;
+      projectDialog.showModal();
+      projectDialog.scrollTop = 0;
+    });
+
+    details.hidden = true;
+    details.after(button);
+  }
+
+  projectDialog.querySelector('.project-dialog-close').addEventListener('click', () => projectDialog.close());
+  projectDialog.addEventListener('click', event => {
+    if (event.target === projectDialog) projectDialog.close();
+  });
+  projectDialog.addEventListener('close', () => opener?.focus({ preventScroll: true }));
+}
