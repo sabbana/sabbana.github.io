@@ -231,7 +231,10 @@ h2 em { color: var(--blue); }
 .puzzle-gateway {
   --piece-color: #a6b1fa;
   --piece-ink: #1a2148;
-  --piece-entry: 0 -35%;
+  --piece-entry: -12% -42%;
+  --piece-angle: -360deg;
+  --piece-tilt: 36deg;
+  --piece-duration: 1.12s;
   --piece-delay: .24s;
 }
 .puzzle-mobile {
@@ -256,9 +259,11 @@ h2 em { color: var(--blue); }
 }
 .puzzle-payments {
   --piece-color: #4d60a2;
-  --piece-entry: 35% 0;
-  --piece-angle: 6deg;
-  --piece-delay: .56s;
+  --piece-entry: 35% 8%;
+  --piece-angle: 360deg;
+  --piece-tilt: -32deg;
+  --piece-duration: 1.15s;
+  --piece-delay: .52s;
 }
 .puzzle-data {
   --piece-color: #484f86;
@@ -270,8 +275,11 @@ h2 em { color: var(--blue); }
 .puzzle-integrations {
   --piece-color: #6675b6;
   --piece-ink: #0a1234;
-  --piece-entry: 0 35%;
-  --piece-delay: .66s;
+  --piece-entry: 8% 38%;
+  --piece-angle: -360deg;
+  --piece-tilt: 26deg;
+  --piece-duration: 1.15s;
+  --piece-delay: .65s;
   font-size: clamp(.62rem, 1.12vw, .92rem);
 }
 .puzzle-hospitality {
@@ -283,12 +291,25 @@ h2 em { color: var(--blue); }
   --piece-delay: .82s;
 }
 .system-puzzle.is-playing .puzzle-piece {
-  animation: puzzle-connect .82s cubic-bezier(.22, .75, .25, 1) var(--piece-delay) both;
+  animation: puzzle-connect var(--piece-duration, .82s) cubic-bezier(.38, .12, .24, 1) var(--piece-delay) both;
 }
-.system-puzzle.is-playing .puzzle-board { animation: puzzle-connected .72s ease-out 1.63s; }
+.system-puzzle.is-playing .puzzle-board { animation: puzzle-connected .72s ease-out 1.8s; }
 @keyframes puzzle-connect {
-  from { translate: var(--piece-entry); rotate: var(--piece-angle, 0deg); scale: .88; opacity: .35; }
-  to { translate: 0 0; rotate: 0deg; scale: 1; opacity: 1; }
+  0% {
+    translate: var(--piece-entry);
+    rotate: var(--piece-angle, 0deg);
+    transform: perspective(520px) rotateY(var(--piece-tilt, 0deg));
+    scale: .78;
+    opacity: .35;
+  }
+  78% { translate: 0 0; scale: 1.06; opacity: 1; }
+  100% {
+    translate: 0 0;
+    rotate: 0deg;
+    transform: perspective(520px) rotateY(0deg);
+    scale: 1;
+    opacity: 1;
+  }
 }
 @keyframes puzzle-connected {
   42% { filter: drop-shadow(0 0 1.7rem #a3b1ff80); }
