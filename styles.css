@@ -594,9 +594,16 @@ h2 { font-size: clamp(2.75rem, 6vw, 5.4rem); line-height: .99; margin-top: .65re
 .contact-inner { display: flex; align-items: end; justify-content: space-between; gap: 1.5rem 3rem; flex-wrap: wrap; }
 .contact .eyebrow, .contact h2 em { color: #c7c8ff; }
 .contact h2 + p { margin-top: 1.2rem; max-width: 33rem; }
+.contact-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
 .contact-button { background: var(--lavender); color: var(--navy); }
 .contact-button:hover { background: #dedfff; }
 .contact-button:focus-visible { outline-color: #f6f5f0; }
+.contact-secondary {
+  box-shadow: inset 0 0 0 1px #a8b0df;
+  background: transparent;
+  color: #f8f8f5;
+}
+.contact-secondary:hover { background: #ffffff18; }
 .footer { display: flex; justify-content: space-between; gap: 1.1rem; padding-block: 1.5rem; flex-wrap: wrap; color: var(--muted); font-size: .85rem; }
 
 @media (max-width: 760px) {
