@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Sabbana Azmi is a Technical Lead and Software Engineer focused on system architecture, full-stack engineering, and hospitality technology.">
-  <meta name="theme-color" content="#f6f5f0">
+  <meta name="theme-color" content="#f8f8f5">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Sabbana Azmi — Technical Lead &amp; Software Engineer">
   <meta property="og:description" content="System architecture, full-stack engineering, and product development.">
@@ -15,8 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&amp;family=Space+Grotesk:wght@400..700&amp;display=swap">
-  <link rel="stylesheet" href="styles.css?v=project-motion-2">
-  <script src="main.js?v=project-motion-2" defer></script>
+  <link rel="stylesheet" href="styles.css?v=design-2026">
+  <script src="main.js?v=design-2026" defer></script>
   <title>Sabbana Azmi — Technical Lead &amp; Software Engineer</title>
 </head>
 <body id="atas">
@@ -37,25 +37,25 @@
   </header>
 
   <main id="utama">
-    <section class="hero container" aria-labelledby="nama">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="dot"></span> Technical Lead &amp; Software Engineer</p>
-        <h1 id="nama">Sabbana<br><em>Azmi<span>.</span></em></h1>
-        <p class="hero-tagline">Beyond Code, Building Solutions.</p>
-        <p class="intro">I design and build reliable software for complex business operations, with a focus on hospitality technology and enterprise integrations.</p>
-        <div class="actions">
-          <a class="button primary" href="#karya">Explore my work <span aria-hidden="true">↘</span></a>
-          <a class="text-link" href="https://www.linkedin.com/in/sabbana-azmi-33076673/">LinkedIn <span aria-hidden="true">↗</span></a>
+    <section class="hero-shell" aria-labelledby="nama">
+      <div class="hero container">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot"></span> Technical Lead &amp; Software Engineer</p>
+          <h1 id="nama">Sabbana<br><em>Azmi<span>.</span></em></h1>
+          <p class="hero-tagline">Beyond Code, Building Solutions.</p>
+          <p class="intro">I design and build reliable software for complex business operations, with a focus on hospitality technology and enterprise integrations.</p>
+          <div class="actions">
+            <a class="button primary" href="#karya">View selected work <span aria-hidden="true">↘</span></a>
+            <a class="text-link" href="https://www.linkedin.com/in/sabbana-azmi-33076673/">LinkedIn <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
+        <figure class="hero-art">
+          <img src="assets/hero.webp" width="960" height="1200" alt="A folded white paper ribbon suspended against a blue background" fetchpriority="high">
+        </figure>
       </div>
-      <figure class="hero-art">
-        <img src="assets/hero.webp" width="960" height="1200" alt="A folded white paper ribbon suspended against a blue background" fetchpriority="high">
-        <span class="crop crop-top" aria-hidden="true"></span>
-        <span class="crop crop-bottom" aria-hidden="true"></span>
-      </figure>
     </section>
 
-    <section id="tentang" class="container section" aria-labelledby="about-title">
+    <section id="tentang" class="container section about" aria-labelledby="about-title">
       <div class="section-grid" data-reveal>
         <h2 id="about-title">About <em>me.</em></h2>
         <div class="body-copy">
@@ -69,10 +69,10 @@
       </div>
     </section>
 
-    <section id="roles" class="container section" aria-labelledby="roles-title">
-      <div class="section-grid" data-reveal>
+    <section id="roles" class="container section roles" aria-labelledby="roles-title">
+      <div data-reveal>
         <h2 id="roles-title">Professional <em>roles.</em></h2>
-        <dl class="skills">
+        <dl class="skills role-list">
           <div>
             <dt>Technical Lead</dt>
             <dd>Providing technical direction, defining engineering standards, evaluating technical decisions, and aligning development activities with business objectives.</dd>
@@ -97,185 +97,189 @@
       </div>
     </section>
 
-    <section id="karya" class="container section">
-      <div class="section-grid portfolio-heading" data-reveal>
-        <div>
-          <p class="eyebrow"><span class="dot"></span> Portfolio</p>
-          <h2>Selected <em>work.</em></h2>
+    <section id="karya" class="portfolio section" aria-labelledby="portfolio-title">
+      <div class="container">
+        <div class="section-grid portfolio-heading" data-reveal>
+          <div>
+            <p class="eyebrow"><span class="dot"></span> Portfolio</p>
+            <h2 id="portfolio-title">Selected <em>work.</em></h2>
+          </div>
+          <p class="body-copy">Current work and past projects across hospitality, capital markets, entertainment, and digital media. Project visuals are conceptual illustrations.</p>
         </div>
-        <p class="body-copy">Current work and past projects across hospitality, capital markets, entertainment, and digital media. Project visuals are conceptual illustrations.</p>
-      </div>
-      <div class="project-filters" role="group" aria-label="Filter projects" hidden>
-        <button type="button" data-filter="all" aria-pressed="true" aria-controls="project-list">All work</button>
-        <button type="button" data-filter="past" aria-pressed="false" aria-controls="project-list">Past projects</button>
-        <button type="button" data-filter="hospitality" aria-pressed="false" aria-controls="project-list">Hospitality</button>
-        <button type="button" data-filter="engineering" aria-pressed="false" aria-controls="project-list">Engineering initiatives</button>
-      </div>
-      <p class="visually-hidden" id="project-results" role="status"></p>
-      <div class="project-list" id="project-list" data-filter="all">
-        <article class="project project-featured" aria-labelledby="padma-title" data-category="hospitality" data-reveal>
-          <figure class="project-image" data-parallax>
-            <img src="assets/projects/padma.webp" width="640" height="430" alt="A laptop and phone displaying a hotel booking concept on a resort terrace" loading="lazy" decoding="async">
-          </figure>
-          <div class="project-content">
-            <p class="project-status">Active project</p>
-            <h3 id="padma-title">Padma Booking Engine &amp; Hospitality Ecosystem</h3>
-            <p class="project-overview">A multi-property platform linking direct hotel reservations to property operations, payments, third-party distribution, and loyalty.</p>
-            <ul class="tags" aria-label="Technologies"><li>Next.js</li><li>NestJS</li><li>PostgreSQL</li><li>AWS</li><li>Kubernetes</li></ul>
-            <details class="project-details">
-              <summary>Project details <span class="expand" aria-hidden="true"></span></summary>
-              <p>I provide technical direction for API contracts and integration workflows across room rates, inventory, reservations, payment gateways, PMS, OTA, and loyalty synchronization.</p>
-            </details>
+        <div class="portfolio-toolbar" hidden>
+          <div class="project-filters" role="group" aria-label="Filter projects">
+            <button type="button" data-filter="all" aria-pressed="true" aria-controls="project-list">All work</button>
+            <button type="button" data-filter="past" aria-pressed="false" aria-controls="project-list">Past projects</button>
+            <button type="button" data-filter="hospitality" aria-pressed="false" aria-controls="project-list">Hospitality</button>
+            <button type="button" data-filter="engineering" aria-pressed="false" aria-controls="project-list">Engineering initiatives</button>
           </div>
-        </article>
-        <article class="project" aria-labelledby="analytics-title" data-category="engineering" data-reveal>
-          <figure class="project-image" data-parallax>
-            <img src="assets/projects/analytics.webp" width="640" height="430" alt="An analytics dashboard on a desktop monitor" loading="lazy" decoding="async">
-          </figure>
-          <div class="project-content">
-            <p class="project-status">Ongoing initiative</p>
-            <h3 id="analytics-title">Marketing Analytics &amp; Conversion Tracking</h3>
-            <p class="project-overview">A privacy-aware approach to tracking booking conversions across web and mobile channels.</p>
-            <ul class="tags" aria-label="Technologies"><li>GA4</li><li>Meta Conversions API</li><li>Google Ads</li></ul>
-            <details class="project-details">
-              <summary>Project details <span class="expand" aria-hidden="true"></span></summary>
-              <p>The design connects booking events to marketing platforms through server-side processing, with consent management and event deduplication.</p>
-            </details>
-          </div>
-        </article>
-        <article class="project" id="hospitality-pos" aria-labelledby="hospitality-pos-title" data-category="hospitality" data-reveal>
-          <figure class="project-image" data-parallax>
-            <img src="assets/projects/hospitality-pos.webp" width="768" height="512" alt="Concept illustration of a point-of-sale terminal at a wellness and retail counter" loading="lazy" decoding="async">
-          </figure>
-          <div class="project-content">
-            <p class="project-status">Product enhancement · Hospitality</p>
-            <h3 id="hospitality-pos-title">Multi-tenant Hospitality POS System</h3>
-            <p class="project-overview">An evolution of POSKey and Inventory Management for KSD, spa, and retail operations.</p>
-            <ul class="tags" aria-label="Project topics"><li>Multi-tenancy</li><li>Point of sale</li><li>Inventory</li></ul>
-            <details class="project-details">
-              <summary>Project details <span class="expand" aria-hidden="true"></span></summary>
-              <p>I worked on the product and system architecture for a shared platform with tenant isolation and configurable operations. The scope includes point of sale, inventory, spa appointments, retail workflows, and centralized reporting.</p>
-            </details>
-          </div>
-        </article>
-        <article class="project" aria-labelledby="bvcs-title" data-category="engineering" data-reveal>
-          <figure class="project-image" data-parallax>
-            <img src="assets/projects/bvcs.webp" width="640" height="430" alt="A data center aisle with rows of server racks" loading="lazy" decoding="async">
-          </figure>
-          <div class="project-content">
-            <p class="project-status">Assessment &amp; planning</p>
-            <h3 id="bvcs-title">Enterprise Application Modernization — BVCS</h3>
-            <p class="project-overview">A modernization assessment for a legacy enterprise application.</p>
-            <ul class="tags" aria-label="Technologies"><li>Laravel</li><li>PHP</li><li>Docker</li></ul>
-            <details class="project-details">
-              <summary>Project details <span class="expand" aria-hidden="true"></span></summary>
-              <p>The assessment covers Laravel and PHP upgrade paths, dependency compatibility, security, containerization, and deployment consistency.</p>
-            </details>
-          </div>
-        </article>
-        <article class="project" id="cinepoint" aria-labelledby="cinepoint-title" data-category="engineering past" data-reveal>
-          <figure class="project-image" data-parallax>
-            <img src="assets/projects/cinepoint.webp" width="768" height="512" alt="Concept illustration of a cinema content dashboard beside theater seating" loading="lazy" decoding="async">
-          </figure>
-          <div class="project-content">
-            <p class="project-status">Past project · Entertainment</p>
-            <h3 id="cinepoint-title">Cinepoint</h3>
-            <p class="project-overview">API integrations for mobile and CMS teams, plus a web crawler for automated data collection.</p>
-            <ul class="tags" aria-label="Project topics"><li>Backend APIs</li><li>CMS integration</li><li>Web crawling</li></ul>
-            <details class="project-details">
-              <summary>Project details <span class="expand" aria-hidden="true"></span></summary>
-              <p>I developed and maintained the integrations in collaboration with both teams and built the crawler engine.</p>
-            </details>
-          </div>
-        </article>
-        <article class="project" id="fpre" aria-labelledby="fpre-title" data-category="engineering past" data-reveal>
-          <figure class="project-image" data-parallax>
-            <img src="assets/projects/fpre.webp" width="768" height="512" alt="Concept illustration of a digital onboarding form and an identity verification screen" loading="lazy" decoding="async">
-          </figure>
-          <div class="project-content">
-            <p class="project-status">Past project · Capital markets</p>
-            <h3 id="fpre-title">FPRE System &amp; e-KYC</h3>
-            <p class="project-overview">A digital securities account-opening form (Form Pembukaan Rekening Efek) with electronic identity verification and third-party integrations.</p>
-            <ul class="tags" aria-label="Project topics"><li>Dukcapil</li><li>KSEI</li><li>e-KYC</li></ul>
-            <details class="project-details">
-              <summary>Project details <span class="expand" aria-hidden="true"></span></summary>
-              <p>I led the engineering team building the account-opening features and integrating with Dukcapil, KSEI, and e-KYC service providers.</p>
-            </details>
-          </div>
-        </article>
-        <article class="project" id="kompas-foto" aria-labelledby="kompas-foto-title" data-category="engineering past" data-reveal>
-          <figure class="project-image" data-parallax>
-            <img src="assets/projects/kompas-foto.webp" width="768" height="512" alt="Concept illustration of the same editorial photograph framed for desktop and mobile" loading="lazy" decoding="async">
-          </figure>
-          <div class="project-content">
-            <p class="project-status">Past project · Digital media</p>
-            <h3 id="kompas-foto-title">Kompas Foto</h3>
-            <p class="project-overview">An image processing engine that distributes assets in quality variants suited to different devices.</p>
-            <ul class="tags" aria-label="Project topics"><li>Image processing</li><li>Asset delivery</li></ul>
-            <details class="project-details">
-              <summary>Project details <span class="expand" aria-hidden="true"></span></summary>
-              <p>I built the engine for foto.kompas.com to generate and deliver image variants according to the requesting device.</p>
-            </details>
-          </div>
-        </article>
-        <article class="project" id="video-generator" aria-labelledby="video-generator-title" data-category="engineering past" data-reveal>
-          <figure class="project-image" data-parallax>
-            <img src="assets/projects/video-generator.webp" width="768" height="512" alt="Concept illustration of a video processing workspace with a laptop and a preview monitor" loading="lazy" decoding="async">
-          </figure>
-          <div class="project-content">
-            <p class="project-status">Past project · Video processing</p>
-            <h3 id="video-generator-title">Video Generator Engine</h3>
-            <p class="project-overview">A Python engine that transcodes video and sends the processed files to YouTube and Dailymotion.</p>
-            <ul class="tags" aria-label="Project topics"><li>Python</li><li>YouTube</li><li>Dailymotion</li></ul>
-            <details class="project-details">
-              <summary>Project details <span class="expand" aria-hidden="true"></span></summary>
-              <p>I built the processing and ingest workflow to prepare video assets for distribution across both platforms.</p>
-            </details>
-          </div>
-        </article>
-        <article class="project" aria-labelledby="inventory-title" data-category="engineering past" data-reveal>
-          <figure class="project-image" data-parallax>
-            <img src="assets/projects/inventory.webp" width="640" height="430" alt="An inventory tablet in a warehouse aisle" loading="lazy" decoding="async">
-          </figure>
-          <div class="project-content">
-            <p class="project-status">Past project · Inventory</p>
-            <h3 id="inventory-title">Multi-location Inventory Management</h3>
-            <p class="project-overview">A system for managing products and tracking stock across business locations.</p>
-            <details class="project-details">
-              <summary>Project details <span class="expand" aria-hidden="true"></span></summary>
-              <p>I worked on workflows for stock movements, transfers between locations, stock counts, and reporting. This work helped lay the foundation for the multi-tenant hospitality platform.</p>
-            </details>
-          </div>
-        </article>
-        <article class="project" aria-labelledby="poskey-title" data-category="hospitality past" data-reveal>
-          <figure class="project-image" data-parallax>
-            <img src="assets/projects/poskey.webp" width="640" height="430" alt="A touchscreen point-of-sale terminal on a hospitality counter" loading="lazy" decoding="async">
-          </figure>
-          <div class="project-content">
-            <p class="project-status">Past project · Point of sale</p>
-            <h3 id="poskey-title">POSKey</h3>
-            <p class="project-overview">A point-of-sale platform for sales, billing, payments, and inventory integration.</p>
-            <ul class="tags" aria-label="Technologies"><li>Electron</li><li>SQLite</li><li>NestJS</li><li>PostgreSQL</li></ul>
-            <details class="project-details">
-              <summary>Project details <span class="expand" aria-hidden="true"></span></summary>
-              <p>I developed POSKey around a local-first design for hospitality operations. Its point-of-sale workflows became a foundation for the multi-tenant hospitality platform.</p>
-            </details>
-          </div>
-        </article>
-        <article class="project" aria-labelledby="standards-title" data-category="engineering" data-reveal>
-          <figure class="project-image" data-parallax>
-            <img src="assets/projects/standards.webp" width="640" height="430" alt="Code on a laptop next to printed engineering notes" loading="lazy" decoding="async">
-          </figure>
-          <div class="project-content">
-            <p class="project-status">Documentation initiative</p>
-            <h3 id="standards-title">Software Engineering Standards</h3>
-            <p class="project-overview">Engineering guidelines for consistent implementation, review, and maintenance across a team.</p>
-            <details class="project-details">
-              <summary>Project details <span class="expand" aria-hidden="true"></span></summary>
-              <p>The guidelines address API contracts, endpoint naming, error handling, database conventions, logging, security, and testing.</p>
-            </details>
-          </div>
-        </article>
+          <p class="project-results" id="project-results" role="status"></p>
+        </div>
+        <div class="project-list" id="project-list" data-filter="all">
+          <article class="project project-featured" aria-labelledby="padma-title" data-category="hospitality" data-reveal>
+            <figure class="project-image" data-parallax>
+              <img src="assets/projects/padma.webp" width="640" height="430" alt="A laptop and phone displaying a hotel booking concept on a resort terrace" loading="lazy" decoding="async">
+            </figure>
+            <div class="project-content">
+              <p class="project-status">Active project</p>
+              <h3 id="padma-title">Padma Booking Engine &amp; Hospitality Ecosystem</h3>
+              <p class="project-overview">A multi-property platform linking direct hotel reservations to property operations, payments, third-party distribution, and loyalty.</p>
+              <ul class="tags" aria-label="Technologies"><li>Next.js</li><li>NestJS</li><li>PostgreSQL</li><li>AWS</li><li>Kubernetes</li></ul>
+              <details class="project-details">
+                <summary>Project details <span class="expand" aria-hidden="true"></span></summary>
+                <p>I provide technical direction for API contracts and integration workflows across room rates, inventory, reservations, payment gateways, PMS, OTA, and loyalty synchronization.</p>
+              </details>
+            </div>
+          </article>
+          <article class="project" aria-labelledby="analytics-title" data-category="engineering" data-reveal>
+            <figure class="project-image" data-parallax>
+              <img src="assets/projects/analytics.webp" width="640" height="430" alt="An analytics dashboard on a desktop monitor" loading="lazy" decoding="async">
+            </figure>
+            <div class="project-content">
+              <p class="project-status">Ongoing initiative</p>
+              <h3 id="analytics-title">Marketing Analytics &amp; Conversion Tracking</h3>
+              <p class="project-overview">A privacy-aware approach to tracking booking conversions across web and mobile channels.</p>
+              <ul class="tags" aria-label="Technologies"><li>GA4</li><li>Meta Conversions API</li><li>Google Ads</li></ul>
+              <details class="project-details">
+                <summary>Project details <span class="expand" aria-hidden="true"></span></summary>
+                <p>The design connects booking events to marketing platforms through server-side processing, with consent management and event deduplication.</p>
+              </details>
+            </div>
+          </article>
+          <article class="project" id="hospitality-pos" aria-labelledby="hospitality-pos-title" data-category="hospitality" data-reveal>
+            <figure class="project-image" data-parallax>
+              <img src="assets/projects/hospitality-pos.webp" width="768" height="512" alt="Concept illustration of a point-of-sale terminal at a wellness and retail counter" loading="lazy" decoding="async">
+            </figure>
+            <div class="project-content">
+              <p class="project-status">Product enhancement · Hospitality</p>
+              <h3 id="hospitality-pos-title">Multi-tenant Hospitality POS System</h3>
+              <p class="project-overview">An evolution of POSKey and Inventory Management for KSD, spa, and retail operations.</p>
+              <ul class="tags" aria-label="Project topics"><li>Multi-tenancy</li><li>Point of sale</li><li>Inventory</li></ul>
+              <details class="project-details">
+                <summary>Project details <span class="expand" aria-hidden="true"></span></summary>
+                <p>I worked on the product and system architecture for a shared platform with tenant isolation and configurable operations. The scope includes point of sale, inventory, spa appointments, retail workflows, and centralized reporting.</p>
+              </details>
+            </div>
+          </article>
+          <article class="project" aria-labelledby="bvcs-title" data-category="engineering" data-reveal>
+            <figure class="project-image" data-parallax>
+              <img src="assets/projects/bvcs.webp" width="640" height="430" alt="A data center aisle with rows of server racks" loading="lazy" decoding="async">
+            </figure>
+            <div class="project-content">
+              <p class="project-status">Assessment &amp; planning</p>
+              <h3 id="bvcs-title">Enterprise Application Modernization — BVCS</h3>
+              <p class="project-overview">A modernization assessment for a legacy enterprise application.</p>
+              <ul class="tags" aria-label="Technologies"><li>Laravel</li><li>PHP</li><li>Docker</li></ul>
+              <details class="project-details">
+                <summary>Project details <span class="expand" aria-hidden="true"></span></summary>
+                <p>The assessment covers Laravel and PHP upgrade paths, dependency compatibility, security, containerization, and deployment consistency.</p>
+              </details>
+            </div>
+          </article>
+          <article class="project" id="cinepoint" aria-labelledby="cinepoint-title" data-category="engineering past" data-reveal>
+            <figure class="project-image" data-parallax>
+              <img src="assets/projects/cinepoint.webp" width="768" height="512" alt="Concept illustration of a cinema content dashboard beside theater seating" loading="lazy" decoding="async">
+            </figure>
+            <div class="project-content">
+              <p class="project-status">Past project · Entertainment</p>
+              <h3 id="cinepoint-title">Cinepoint</h3>
+              <p class="project-overview">API integrations for mobile and CMS teams, plus a web crawler for automated data collection.</p>
+              <ul class="tags" aria-label="Project topics"><li>Backend APIs</li><li>CMS integration</li><li>Web crawling</li></ul>
+              <details class="project-details">
+                <summary>Project details <span class="expand" aria-hidden="true"></span></summary>
+                <p>I developed and maintained the integrations in collaboration with both teams and built the crawler engine.</p>
+              </details>
+            </div>
+          </article>
+          <article class="project" id="fpre" aria-labelledby="fpre-title" data-category="engineering past" data-reveal>
+            <figure class="project-image" data-parallax>
+              <img src="assets/projects/fpre.webp" width="768" height="512" alt="Concept illustration of a digital onboarding form and an identity verification screen" loading="lazy" decoding="async">
+            </figure>
+            <div class="project-content">
+              <p class="project-status">Past project · Capital markets</p>
+              <h3 id="fpre-title">FPRE System &amp; e-KYC</h3>
+              <p class="project-overview">A digital securities account-opening form (Form Pembukaan Rekening Efek) with electronic identity verification and third-party integrations.</p>
+              <ul class="tags" aria-label="Project topics"><li>Dukcapil</li><li>KSEI</li><li>e-KYC</li></ul>
+              <details class="project-details">
+                <summary>Project details <span class="expand" aria-hidden="true"></span></summary>
+                <p>I led the engineering team building the account-opening features and integrating with Dukcapil, KSEI, and e-KYC service providers.</p>
+              </details>
+            </div>
+          </article>
+          <article class="project" id="kompas-foto" aria-labelledby="kompas-foto-title" data-category="engineering past" data-reveal>
+            <figure class="project-image" data-parallax>
+              <img src="assets/projects/kompas-foto.webp" width="768" height="512" alt="Concept illustration of the same editorial photograph framed for desktop and mobile" loading="lazy" decoding="async">
+            </figure>
+            <div class="project-content">
+              <p class="project-status">Past project · Digital media</p>
+              <h3 id="kompas-foto-title">Kompas Foto</h3>
+              <p class="project-overview">An image processing engine that distributes assets in quality variants suited to different devices.</p>
+              <ul class="tags" aria-label="Project topics"><li>Image processing</li><li>Asset delivery</li></ul>
+              <details class="project-details">
+                <summary>Project details <span class="expand" aria-hidden="true"></span></summary>
+                <p>I built the engine for foto.kompas.com to generate and deliver image variants according to the requesting device.</p>
+              </details>
+            </div>
+          </article>
+          <article class="project" id="video-generator" aria-labelledby="video-generator-title" data-category="engineering past" data-reveal>
+            <figure class="project-image" data-parallax>
+              <img src="assets/projects/video-generator.webp" width="768" height="512" alt="Concept illustration of a video processing workspace with a laptop and a preview monitor" loading="lazy" decoding="async">
+            </figure>
+            <div class="project-content">
+              <p class="project-status">Past project · Video processing</p>
+              <h3 id="video-generator-title">Video Generator Engine</h3>
+              <p class="project-overview">A Python engine that transcodes video and sends the processed files to YouTube and Dailymotion.</p>
+              <ul class="tags" aria-label="Project topics"><li>Python</li><li>YouTube</li><li>Dailymotion</li></ul>
+              <details class="project-details">
+                <summary>Project details <span class="expand" aria-hidden="true"></span></summary>
+                <p>I built the processing and ingest workflow to prepare video assets for distribution across both platforms.</p>
+              </details>
+            </div>
+          </article>
+          <article class="project" aria-labelledby="inventory-title" data-category="engineering past" data-reveal>
+            <figure class="project-image" data-parallax>
+              <img src="assets/projects/inventory.webp" width="640" height="430" alt="An inventory tablet in a warehouse aisle" loading="lazy" decoding="async">
+            </figure>
+            <div class="project-content">
+              <p class="project-status">Past project · Inventory</p>
+              <h3 id="inventory-title">Multi-location Inventory Management</h3>
+              <p class="project-overview">A system for managing products and tracking stock across business locations.</p>
+              <details class="project-details">
+                <summary>Project details <span class="expand" aria-hidden="true"></span></summary>
+                <p>I worked on workflows for stock movements, transfers between locations, stock counts, and reporting. This work helped lay the foundation for the multi-tenant hospitality platform.</p>
+              </details>
+            </div>
+          </article>
+          <article class="project" aria-labelledby="poskey-title" data-category="hospitality past" data-reveal>
+            <figure class="project-image" data-parallax>
+              <img src="assets/projects/poskey.webp" width="640" height="430" alt="A touchscreen point-of-sale terminal on a hospitality counter" loading="lazy" decoding="async">
+            </figure>
+            <div class="project-content">
+              <p class="project-status">Past project · Point of sale</p>
+              <h3 id="poskey-title">POSKey</h3>
+              <p class="project-overview">A point-of-sale platform for sales, billing, payments, and inventory integration.</p>
+              <ul class="tags" aria-label="Technologies"><li>Electron</li><li>SQLite</li><li>NestJS</li><li>PostgreSQL</li></ul>
+              <details class="project-details">
+                <summary>Project details <span class="expand" aria-hidden="true"></span></summary>
+                <p>I developed POSKey around a local-first design for hospitality operations. Its point-of-sale workflows became a foundation for the multi-tenant hospitality platform.</p>
+              </details>
+            </div>
+          </article>
+          <article class="project" aria-labelledby="standards-title" data-category="engineering" data-reveal>
+            <figure class="project-image" data-parallax>
+              <img src="assets/projects/standards.webp" width="640" height="430" alt="Code on a laptop next to printed engineering notes" loading="lazy" decoding="async">
+            </figure>
+            <div class="project-content">
+              <p class="project-status">Documentation initiative</p>
+              <h3 id="standards-title">Software Engineering Standards</h3>
+              <p class="project-overview">Engineering guidelines for consistent implementation, review, and maintenance across a team.</p>
+              <details class="project-details">
+                <summary>Project details <span class="expand" aria-hidden="true"></span></summary>
+                <p>The guidelines address API contracts, endpoint naming, error handling, database conventions, logging, security, and testing.</p>
+              </details>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -308,10 +312,12 @@
     </section>
 
     <section id="kontak" class="contact">
-      <div class="container" data-reveal>
-        <p class="eyebrow"><span class="dot"></span> Contact</p>
-        <h2>Let’s <em>connect.</em></h2>
-        <p>Reach out on LinkedIn to discuss engineering, hospitality technology, or collaboration.</p>
+      <div class="container contact-inner" data-reveal>
+        <div>
+          <p class="eyebrow"><span class="dot"></span> Contact</p>
+          <h2>Let’s <em>connect.</em></h2>
+          <p>Reach out on LinkedIn to discuss engineering, hospitality technology, or collaboration.</p>
+        </div>
         <a class="button contact-button" href="https://www.linkedin.com/in/sabbana-azmi-33076673/">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
       </div>
     </section>

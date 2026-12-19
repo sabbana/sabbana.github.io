@@ -112,7 +112,8 @@ const projectList = document.querySelector('#project-list');
 const projects = [...projectList.querySelectorAll('[data-category]')];
 const results = document.querySelector('#project-results');
 
-filters.hidden = false;
+results.textContent = 'Showing ' + projects.length + ' projects.';
+document.querySelector('.portfolio-toolbar').hidden = false;
 filters.addEventListener('click', event => {
   const button = event.target.closest('button');
   if (!button || button.getAttribute('aria-pressed') === 'true') return;
