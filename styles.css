@@ -67,8 +67,27 @@ p, h1, h2, figure { margin: 0; }
 .header-inner, .brand, nav { display: flex; align-items: center; }
 .header-inner { justify-content: space-between; min-height: 4.5rem; gap: 1rem; }
 .brand { gap: .7rem; font-weight: 750; letter-spacing: -.035em; white-space: nowrap; }
-.monogram { display: block; width: 2.25rem; height: 2.25rem; background: var(--navy); color: white; border-radius: .6rem; font: 600 1.3rem/2.25rem var(--display); text-align: center; }
-.monogram span { color: #b9b9ff; }
+.monogram {
+  --shield: polygon(16% 4%, 84% 4%, 100% 32%, 50% 98%, 0 32%);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.55rem;
+  height: 2.15rem;
+  color: #ffda68;
+  font: 900 1.55rem/1 var(--sans);
+}
+.monogram::before, .monogram::after {
+  position: absolute;
+  z-index: -1;
+  clip-path: var(--shield);
+  content: "";
+}
+.monogram::before { inset: 0; background: #ffda68; }
+.monogram::after { inset: 3px; background: #a82039; }
+.monogram > span { transform: translateY(-.13em) skew(-9deg); }
 nav { gap: clamp(.68rem, 1.85vw, 1.85rem); font-size: .88rem; font-weight: 650; }
 nav a { position: relative; transition: color .2s ease, background-color .2s ease; }
 nav a:hover, nav [aria-current] { color: var(--blue); }
