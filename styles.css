@@ -322,7 +322,7 @@ h2 { font-size: clamp(2.75rem, 6vw, 5.4rem); line-height: .99; margin-top: .65re
 .body-copy { font-size: 1.03rem; color: var(--muted); }
 .body-copy p + p { margin-top: 1rem; }
 .body-copy strong { color: var(--ink); }
-.about h2, .roles h2, .expertise h2 { margin-top: 0; }
+.about h2, .roles h2 { margin-top: 0; }
 .about-portrait {
   display: block;
   width: min(100%, 22rem);
@@ -343,7 +343,7 @@ h2 { font-size: clamp(2.75rem, 6vw, 5.4rem); line-height: .99; margin-top: .65re
 .skills { margin: 0; }
 .skills > div { border-top: 1px solid var(--line); padding-block: 1rem; }
 .skills > div:last-child { border-bottom: 1px solid var(--line); }
-.skills dt { font-weight: 700; }
+.skills dt { font: 650 1.2rem/1.2 var(--display); letter-spacing: -.027em; }
 .skills dd { margin: .35rem 0 0; color: var(--muted); }
 .role-list {
   display: grid;
@@ -359,7 +359,6 @@ h2 { font-size: clamp(2.75rem, 6vw, 5.4rem); line-height: .99; margin-top: .65re
   background: #fff;
 }
 .role-list > div:nth-child(n + 4) { grid-column: span 3; }
-.role-list dt { font: 650 1.2rem/1.2 var(--display); letter-spacing: -.027em; }
 .role-list dd { font-size: .94rem; }
 .portfolio-toolbar {
   display: flex;
