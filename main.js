@@ -59,6 +59,12 @@ navigation.addEventListener('click', event => {
   destination.tabIndex = -1;
   destination.focus({ preventScroll: true });
 });
+document.addEventListener('click', event => {
+  if (compact.matches && !navigation.hidden &&
+      !menu.contains(event.target) && !navigation.contains(event.target)) {
+    setMenu(false);
+  }
+});
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && compact.matches && !navigation.hidden) {
     setMenu(false);
