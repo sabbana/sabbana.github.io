@@ -89,26 +89,6 @@ function syncTaglineMotion() {
 syncTaglineMotion();
 reducedMotion.addEventListener('change', syncTaglineMotion);
 
-const puzzle = document.querySelector('.system-puzzle');
-const replay = puzzle.querySelector('.puzzle-replay');
-
-function playPuzzle() {
-  puzzle.classList.remove('is-playing');
-  // Flush the class removal so repeated clicks restart the CSS timeline.
-  void puzzle.offsetWidth;
-  puzzle.classList.add('is-playing');
-}
-
-function syncPuzzleMotion() {
-  replay.hidden = reducedMotion.matches;
-  if (reducedMotion.matches) puzzle.classList.remove('is-playing');
-  else playPuzzle();
-}
-
-syncPuzzleMotion();
-replay.addEventListener('click', playPuzzle);
-reducedMotion.addEventListener('change', syncPuzzleMotion);
-
 function setMenu(open) {
   menu.hidden = !compact.matches;
   menu.setAttribute('aria-expanded', String(compact.matches && open));
