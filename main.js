@@ -41,6 +41,26 @@ if (!reducedMotion.matches) {
   });
 }
 
+const architecture = document.querySelector('.architecture');
+const replay = architecture.querySelector('.architecture-replay');
+
+function playArchitecture() {
+  architecture.classList.remove('is-playing');
+  // Flush the class removal so repeated clicks restart the CSS timeline.
+  void architecture.offsetWidth;
+  architecture.classList.add('is-playing');
+}
+
+function syncArchitectureMotion() {
+  replay.hidden = reducedMotion.matches;
+  if (reducedMotion.matches) architecture.classList.remove('is-playing');
+  else playArchitecture();
+}
+
+syncArchitectureMotion();
+replay.addEventListener('click', playArchitecture);
+reducedMotion.addEventListener('change', syncArchitectureMotion);
+
 function setMenu(open) {
   menu.hidden = !compact.matches;
   menu.setAttribute('aria-expanded', String(compact.matches && open));
