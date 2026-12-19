@@ -153,8 +153,8 @@ if (typeof projectDialog.showModal === 'function') {
     button.className = 'project-open';
     button.setAttribute('aria-haspopup', 'dialog');
     button.setAttribute('aria-controls', 'project-dialog');
-    button.setAttribute('aria-label', 'Project details: ' + title.textContent);
-    button.innerHTML = 'Project details <span aria-hidden="true">↗</span>';
+    button.setAttribute('aria-label', 'View project: ' + title.textContent);
+    button.innerHTML = 'View project <span aria-hidden="true">↗</span>';
 
     button.addEventListener('click', () => {
       const visual = project.querySelector('.project-image img').cloneNode();
