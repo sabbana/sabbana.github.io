@@ -173,7 +173,7 @@ h2 em { color: var(--blue); }
 .hero-tagline.is-typing { display: grid; }
 .hero-tagline.is-typing > span { grid-area: 1 / 1; min-width: 0; }
 .hero-tagline.is-typing > span:first-child { opacity: 0; user-select: none; }
-.tagline-typed::after {
+.hero-tagline > span:last-child::after {
   display: inline-block;
   position: relative;
   left: .18em;
@@ -690,6 +690,7 @@ h2 { font-size: clamp(2.75rem, 6vw, 5.4rem); line-height: .99; margin-top: .65re
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .hero-tagline > span:last-child::after { content: none; }
   .project-details::details-content { transition: none; }
   .button:active, .button:hover, .button:is(:hover, :focus-visible) span { transform: none; }
 }
