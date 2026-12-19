@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&amp;family=Space+Grotesk:wght@400..700&amp;display=swap">
-  <link rel="stylesheet" href="styles.css?v=portfolio-slides">
+  <link rel="stylesheet" href="styles.css?v=connected-puzzle">
   <script src="main.js?v=portfolio-slides" defer></script>
   <title>Sabbana Azmi — Technical Lead &amp; Software Engineer</title>
 </head>
@@ -54,11 +54,16 @@
             <span id="puzzle-title">System connectivity</span>
             <button type="button" class="puzzle-replay" hidden>Replay <span aria-hidden="true">↻</span></button>
           </figcaption>
-          <div class="puzzle-board" role="img" aria-label="Four interlocking puzzle pieces represent connected web and mobile clients, an API gateway, services, and data and integrations.">
-            <div class="puzzle-piece puzzle-clients"><span>Web &amp; mobile</span></div>
-            <div class="puzzle-piece puzzle-gateway"><span>API gateway</span></div>
-            <div class="puzzle-piece puzzle-data"><span>Data &amp;<br> integrations</span></div>
-            <div class="puzzle-piece puzzle-services"><span>Services</span></div>
+          <div class="puzzle-board" role="img" aria-label="Nine interlocking puzzle pieces represent connected web and mobile clients, an API gateway, booking, core services, payments, a data store, integrations, and PMS or OTA systems.">
+            <div class="puzzle-piece puzzle-web"><span class="puzzle-tab tab-right"></span><span class="puzzle-tab tab-down"></span><span>Web</span></div>
+            <div class="puzzle-piece puzzle-gateway socket-left socket-bottom"><span class="puzzle-tab tab-right"></span><span>API gateway</span></div>
+            <div class="puzzle-piece puzzle-mobile socket-left"><span class="puzzle-tab tab-down"></span><span>Mobile</span></div>
+            <div class="puzzle-piece puzzle-booking socket-top socket-right"><span class="puzzle-tab tab-down"></span><span>Booking</span></div>
+            <div class="puzzle-piece puzzle-core socket-right socket-bottom"><span class="puzzle-tab tab-up"></span><span class="puzzle-tab tab-left"></span><span>Core services</span></div>
+            <div class="puzzle-piece puzzle-payments socket-top"><span class="puzzle-tab tab-down"></span><span class="puzzle-tab tab-left"></span><span>Payments</span></div>
+            <div class="puzzle-piece puzzle-data socket-top"><span class="puzzle-tab tab-right"></span><span>Data store</span></div>
+            <div class="puzzle-piece puzzle-integrations socket-left"><span class="puzzle-tab tab-up"></span><span class="puzzle-tab tab-right"></span><span>Integrations</span></div>
+            <div class="puzzle-piece puzzle-hospitality socket-left socket-top"><span>PMS / OTA</span></div>
           </div>
         </figure>
       </div>
