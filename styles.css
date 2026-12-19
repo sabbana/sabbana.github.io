@@ -322,7 +322,7 @@ h2 { font-size: clamp(2.75rem, 6vw, 5.4rem); line-height: .99; margin-top: .65re
 .body-copy { font-size: 1.03rem; color: var(--muted); }
 .body-copy p + p { margin-top: 1rem; }
 .body-copy strong { color: var(--ink); }
-.about h2, .roles h2 { margin-top: 0; }
+.about h2, .roles h2, .expertise h2 { margin-top: 0; }
 .about-portrait {
   display: block;
   width: min(100%, 22rem);
