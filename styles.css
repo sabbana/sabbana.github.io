@@ -92,6 +92,22 @@ h1 em, h2 em { font-style: normal; }
 h1 em { color: var(--lavender); }
 h2 em { color: var(--blue); }
 .hero-tagline { font: 600 clamp(1.17rem, 2vw, 1.55rem)/1.2 var(--display); letter-spacing: -.035em; margin-bottom: .65rem; }
+.hero-tagline.is-typing { display: grid; }
+.hero-tagline.is-typing > span { grid-area: 1 / 1; min-width: 0; }
+.hero-tagline.is-typing > span:first-child { opacity: 0; user-select: none; }
+.tagline-typed::after {
+  display: inline-block;
+  position: relative;
+  left: .18em;
+  width: 2px;
+  height: .95em;
+  margin-inline-end: -2px;
+  background: var(--lavender);
+  vertical-align: -.12em;
+  content: "";
+  animation: tagline-cursor .65s step-end 5;
+}
+@keyframes tagline-cursor { 50% { opacity: 0; } }
 .intro { color: var(--muted); max-width: 27rem; font-size: clamp(1rem, 1.5vw, 1.18rem); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 1.65rem; margin-top: 2rem; }
 .button { display: inline-flex; align-items: center; justify-content: space-between; gap: 1.25rem; padding: .78rem 1.05rem; min-height: 46px; border-radius: .55rem; font-size: .9rem; font-weight: 800; transition: transform .25s var(--ease), background-color .25s var(--ease); }

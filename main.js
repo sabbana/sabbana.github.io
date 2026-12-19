@@ -8,6 +8,39 @@ const header = document.querySelector('.header');
 const progress = document.querySelector('.progress');
 const projectImages = [...document.querySelectorAll('[data-parallax]')];
 
+const tagline = document.querySelector('.hero-tagline');
+
+if (!reducedMotion.matches) {
+  const text = tagline.textContent.trim();
+  const typed = document.createElement('span');
+  typed.className = 'tagline-typed';
+  typed.setAttribute('aria-hidden', 'true');
+  tagline.append(typed);
+  tagline.classList.add('is-typing');
+
+  const start = performance.now() + 240;
+  let frame;
+  let length = 0;
+
+  function typeTagline(now) {
+    const nextLength = Math.min(text.length, Math.max(0, Math.floor((now - start) / 47)));
+    if (nextLength !== length) {
+      length = nextLength;
+      typed.textContent = text.slice(0, length);
+    }
+    if (length < text.length) frame = requestAnimationFrame(typeTagline);
+  }
+
+  frame = requestAnimationFrame(typeTagline);
+  reducedMotion.addEventListener('change', () => {
+    if (!reducedMotion.matches) return;
+
+    cancelAnimationFrame(frame);
+    typed.remove();
+    tagline.classList.remove('is-typing');
+  });
+}
+
 function setMenu(open) {
   menu.hidden = !compact.matches;
   menu.setAttribute('aria-expanded', String(compact.matches && open));
