@@ -117,7 +117,7 @@ h2 em { color: var(--blue); }
   background: var(--lavender);
   vertical-align: -.12em;
   content: "";
-  animation: tagline-cursor .65s step-end 5;
+  animation: tagline-cursor .65s step-end infinite;
 }
 @keyframes tagline-cursor { 50% { opacity: 0; } }
 .intro { color: var(--muted); max-width: 27rem; font-size: clamp(1rem, 1.5vw, 1.18rem); }
