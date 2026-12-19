@@ -76,7 +76,7 @@ p, h1, h2, figure { margin: 0; }
   flex: none;
   width: 2.55rem;
   height: 2.15rem;
-  color: #ffda68;
+  color: var(--lavender);
   font: 900 1.55rem/1 var(--sans);
 }
 .monogram::before, .monogram::after {
@@ -85,8 +85,8 @@ p, h1, h2, figure { margin: 0; }
   clip-path: var(--shield);
   content: "";
 }
-.monogram::before { inset: 0; background: #ffda68; }
-.monogram::after { inset: 3px; background: #a82039; }
+.monogram::before { inset: 0; background: var(--blue); }
+.monogram::after { inset: 3px; background: var(--navy); }
 .monogram > span { transform: translateY(-.13em) skew(-9deg); }
 nav { gap: clamp(.68rem, 1.85vw, 1.85rem); font-size: .88rem; font-weight: 650; }
 nav a { position: relative; transition: color .2s ease, background-color .2s ease; }
