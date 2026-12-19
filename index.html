@@ -5,18 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Sabbana Azmi is a Technical Lead and Software Engineer focused on system architecture, full-stack engineering, and hospitality technology.">
   <meta name="theme-color" content="#f8f8f5">
+  <script>
+    (() => {
+      let saved;
+      try { saved = localStorage.getItem('profile-theme'); } catch {}
+      const theme = ['light', 'dark'].includes(saved)
+        ? saved
+        : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = theme;
+      if (theme === 'dark') document.querySelector('meta[name="theme-color"]').content = '#15192c';
+    })();
+  </script>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Sabbana Azmi — Technical Lead &amp; Software Engineer">
   <meta property="og:description" content="System architecture, full-stack engineering, and product development.">
   <meta property="og:url" content="https://sabbana.github.io/">
   <meta property="og:image" content="https://sabbana.github.io/assets/hero.webp">
   <link rel="canonical" href="https://sabbana.github.io/">
+  <link rel="alternate" hreflang="en" href="https://sabbana.github.io/">
+  <link rel="alternate" hreflang="id" href="https://sabbana.github.io/id/">
+  <link rel="alternate" hreflang="x-default" href="https://sabbana.github.io/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="id_ID">
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&amp;family=Space+Grotesk:wght@400..700&amp;display=swap">
-  <link rel="stylesheet" href="styles.css?v=expertise-labels">
-  <script src="main.js?v=portfolio-slides" defer></script>
+  <link rel="stylesheet" href="styles.css?v=bilingual-theme">
+  <script src="main.js?v=bilingual-theme" defer></script>
   <title>Sabbana Azmi — Technical Lead &amp; Software Engineer</title>
 </head>
 <body id="atas">
@@ -31,6 +47,10 @@
         <a href="#karya">Projects</a>
         <a href="#keahlian">Expertise</a>
         <a href="#kontak" class="nav-contact">Contact <span aria-hidden="true">↗</span></a>
+        <div class="header-options">
+          <a class="language-switch" href="/id/" lang="id" hreflang="id" aria-label="Bahasa Indonesia">ID</a>
+          <button type="button" class="theme-toggle" hidden><span aria-hidden="true">◐</span> <span class="theme-label">Dark</span></button>
+        </div>
       </nav>
     </div>
     <div class="progress" aria-hidden="true"></div>

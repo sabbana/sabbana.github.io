@@ -2,10 +2,47 @@ const menu = document.querySelector('.menu-button');
 const navigation = document.querySelector('#navigasi');
 const compact = matchMedia('(max-width: 760px)');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const links = [...navigation.querySelectorAll('a')];
+const links = [...navigation.querySelectorAll('a[href^="#"]')];
 const sections = links.map(link => document.querySelector(link.hash));
 const header = document.querySelector('.header');
 const progress = document.querySelector('.progress');
+
+const root = document.documentElement;
+const indonesian = root.lang === 'id';
+const language = navigation.querySelector('.language-switch');
+const themeToggle = navigation.querySelector('.theme-toggle');
+const themeLabel = themeToggle.querySelector('.theme-label');
+const themeColor = document.querySelector('meta[name="theme-color"]');
+const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+let selectedTheme;
+
+try {
+  const saved = localStorage.getItem('profile-theme');
+  if (saved === 'light' || saved === 'dark') selectedTheme = saved;
+} catch {}
+
+function applyTheme() {
+  const dark = (selectedTheme || (systemTheme.matches ? 'dark' : 'light')) === 'dark';
+  root.dataset.theme = dark ? 'dark' : 'light';
+  themeColor.content = dark ? '#15192c' : '#f8f8f5';
+  const label = indonesian ? (dark ? 'Terang' : 'Gelap') : (dark ? 'Light' : 'Dark');
+  themeLabel.textContent = label;
+  themeToggle.setAttribute('aria-label', indonesian ? 'Gunakan tema ' + label.toLowerCase() : 'Switch to ' + label.toLowerCase() + ' theme');
+}
+
+themeToggle.hidden = false;
+applyTheme();
+systemTheme.addEventListener('change', applyTheme);
+themeToggle.addEventListener('click', () => {
+  selectedTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('profile-theme', selectedTheme); } catch {}
+  applyTheme();
+});
+
+language.addEventListener('click', () => {
+  const current = links.find(link => link.getAttribute('aria-current') === 'location');
+  language.hash = location.hash || current?.hash || '';
+});
 
 const tagline = document.querySelector('.hero-tagline');
 
@@ -70,7 +107,7 @@ setMenu(false);
 compact.addEventListener('change', () => setMenu(false));
 menu.addEventListener('click', () => setMenu(navigation.hidden));
 navigation.addEventListener('click', event => {
-  const link = event.target.closest('a');
+  const link = event.target.closest('a[href^="#"]');
   if (!link || !compact.matches) return;
 
   setMenu(false);
@@ -166,7 +203,7 @@ function currentSlide() {
 
 function updateSlideControls() {
   const index = currentSlide();
-  const text = 'Project ' + (index + 1) + ' of ' + visibleProjects.length;
+  const text = indonesian ? `Proyek ${index + 1} dari ${visibleProjects.length}` : `Project ${index + 1} of ${visibleProjects.length}`;
   if (results.textContent !== text) results.textContent = text;
   previous.setAttribute('aria-disabled', String(index === 0));
   next.setAttribute('aria-disabled', String(index === visibleProjects.length - 1));
@@ -232,8 +269,9 @@ if (typeof projectDialog.showModal === 'function') {
     button.className = 'project-open';
     button.setAttribute('aria-haspopup', 'dialog');
     button.setAttribute('aria-controls', 'project-dialog');
-    button.setAttribute('aria-label', 'View project: ' + title.textContent);
-    button.innerHTML = 'View project <span aria-hidden="true">↗</span>';
+    const label = indonesian ? 'Lihat proyek' : 'View project';
+    button.setAttribute('aria-label', label + ': ' + title.textContent);
+    button.innerHTML = label + ' <span aria-hidden="true">↗</span>';
 
     button.addEventListener('click', () => {
       const visual = project.querySelector('.project-image img').cloneNode();

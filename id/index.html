@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sabbana Azmi adalah Technical Lead dan Software Engineer yang berfokus pada arsitektur sistem, pengembangan full-stack, dan teknologi perhotelan.">
+  <meta name="theme-color" content="#f8f8f5">
+  <script>
+    (() => {
+      let saved;
+      try { saved = localStorage.getItem('profile-theme'); } catch {}
+      const theme = ['light', 'dark'].includes(saved)
+        ? saved
+        : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = theme;
+      if (theme === 'dark') document.querySelector('meta[name="theme-color"]').content = '#15192c';
+    })();
+  </script>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sabbana Azmi — Technical Lead &amp; Software Engineer">
+  <meta property="og:description" content="Arsitektur sistem, pengembangan full-stack, dan pengembangan produk.">
+  <meta property="og:url" content="https://sabbana.github.io/id/">
+  <meta property="og:image" content="https://sabbana.github.io/assets/hero.webp">
+  <link rel="canonical" href="https://sabbana.github.io/id/">
+  <link rel="alternate" hreflang="en" href="https://sabbana.github.io/">
+  <link rel="alternate" hreflang="id" href="https://sabbana.github.io/id/">
+  <link rel="alternate" hreflang="x-default" href="https://sabbana.github.io/">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:locale:alternate" content="en_US">
+  <link rel="icon" type="image/png" href="../assets/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&amp;family=Space+Grotesk:wght@400..700&amp;display=swap">
+  <link rel="stylesheet" href="../styles.css?v=bilingual-theme">
+  <script src="../main.js?v=bilingual-theme" defer></script>
+  <title>Sabbana Azmi — Technical Lead &amp; Software Engineer</title>
+</head>
+<body id="atas">
+  <a class="skip" href="#utama">Lewati ke konten</a>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="#atas"><span class="monogram" aria-hidden="true">S<span>.</span></span> Sabbana Azmi</a>
+      <button type="button" class="menu-button" aria-expanded="false" aria-controls="navigasi" hidden>Menu <span aria-hidden="true">+</span></button>
+      <nav id="navigasi" aria-label="Navigasi utama">
+        <a href="#tentang">Tentang</a>
+        <a href="#roles">Peran</a>
+        <a href="#karya">Proyek</a>
+        <a href="#keahlian">Keahlian</a>
+        <a href="#kontak" class="nav-contact">Kontak <span aria-hidden="true">↗</span></a>
+        <div class="header-options">
+          <a class="language-switch" href="/" lang="en" hreflang="en" aria-label="English">EN</a>
+          <button type="button" class="theme-toggle" hidden><span aria-hidden="true">◐</span> <span class="theme-label">Gelap</span></button>
+        </div>
+      </nav>
+    </div>
+    <div class="progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="utama">
+    <section class="hero-shell" aria-labelledby="nama">
+      <div class="hero container">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot"></span> Technical Lead &amp; Software Engineer</p>
+          <h1 id="nama">Sabbana<br><em>Azmi<span>.</span></em></h1>
+          <p class="hero-tagline"><span>Lebih dari Kode, Membangun Solusi.</span></p>
+          <p class="intro">Di Akar Inti Teknologi, saya memimpin pengembangan teknis sistem reservasi hotel yang menghubungkan ketersediaan kamar, pembayaran, dan program loyalitas di berbagai properti.</p>
+          <div class="actions">
+            <a class="button primary" href="#karya">Lihat karya pilihan <span aria-hidden="true">↘</span></a>
+            <a class="text-link" href="https://www.linkedin.com/in/sabbana-azmi-33076673/">LinkedIn <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <figure class="hero-art system-puzzle" aria-labelledby="puzzle-title">
+          <figcaption class="puzzle-header">
+            <span id="puzzle-title">Konektivitas sistem</span>
+            <button type="button" class="puzzle-replay" hidden>Putar ulang <span aria-hidden="true">↻</span></button>
+          </figcaption>
+          <div class="puzzle-board" role="img" aria-label="Sembilan keping puzzle mewakili koneksi antara web, aplikasi seluler, API gateway, reservasi, layanan inti, pembayaran, penyimpanan data, integrasi, dan sistem PMS atau OTA.">
+            <div class="puzzle-piece puzzle-web"><span class="puzzle-tab tab-right"></span><span class="puzzle-tab tab-down"></span><span>Web</span></div>
+            <div class="puzzle-piece puzzle-gateway socket-left socket-bottom"><span class="puzzle-tab tab-right"></span><span>API gateway</span></div>
+            <div class="puzzle-piece puzzle-mobile socket-left"><span class="puzzle-tab tab-down"></span><span>Seluler</span></div>
+            <div class="puzzle-piece puzzle-booking socket-top socket-right"><span class="puzzle-tab tab-down"></span><span>Reservasi</span></div>
+            <div class="puzzle-piece puzzle-core socket-right socket-bottom"><span class="puzzle-tab tab-up"></span><span class="puzzle-tab tab-left"></span><span>Layanan inti</span></div>
+            <div class="puzzle-piece puzzle-payments socket-top"><span class="puzzle-tab tab-down"></span><span class="puzzle-tab tab-left"></span><span>Pembayaran</span></div>
+            <div class="puzzle-piece puzzle-data socket-top"><span class="puzzle-tab tab-right"></span><span>Basis data</span></div>
+            <div class="puzzle-piece puzzle-integrations socket-left"><span class="puzzle-tab tab-up"></span><span class="puzzle-tab tab-right"></span><span>Integrasi</span></div>
+            <div class="puzzle-piece puzzle-hospitality socket-left socket-top"><span>PMS / OTA</span></div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section id="tentang" class="container section about" aria-labelledby="about-title">
+      <div class="section-grid" data-reveal>
+        <div class="about-identity">
+          <h2 id="about-title">Tentang <em>saya.</em></h2>
+          <img class="about-portrait" src="../assets/sabbana-azmi.webp" width="800" height="800" alt="Sabbana Azmi dalam foto bersama" loading="lazy" decoding="async">
+        </div>
+        <div class="body-copy">
+          <p>Saya Sabbana Azmi, Technical Lead dan Software Engineer. Saya membangun aplikasi yang dapat diandalkan untuk kebutuhan operasional dan dikembangkan seiring pertumbuhan bisnis.</p>
+          <p>Pengalaman saya mencakup pengembangan full-stack, arsitektur sistem, integrasi antaraplikasi perusahaan, desain basis data, dan infrastruktur cloud.</p>
+          <p>Sebagai Technical Lead di <strong>Akar Inti Teknologi</strong>, saya mengarahkan keputusan teknis sambil tetap terlibat langsung dalam pengembangan. Saya membantu tim menerjemahkan kebutuhan bisnis menjadi perangkat lunak yang bisa dipelihara.</p>
+          <p>Banyak pekerjaan saya berfokus pada teknologi perhotelan, mulai dari pemesanan kamar dan manajemen kanal penjualan hingga integrasi pembayaran dan program loyalitas.</p>
+          <p>Saya juga tertarik pada keandalan sistem, keamanan aplikasi, performa, standar pengembangan, dan pemanfaatan AI dalam pekerjaan sehari-hari.</p>
+          <p>Bagi saya, kualitas perangkat lunak terlihat dari kode yang mudah dipahami, sistem yang andal, dan manfaat yang dirasakan orang yang menggunakannya.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="roles" class="container section roles" aria-labelledby="roles-title">
+      <div data-reveal>
+        <h2 id="roles-title">Peran <em>profesional.</em></h2>
+        <dl class="skills role-list">
+          <div>
+            <dt>Technical Lead</dt>
+            <dd>Memberi arahan teknis, menetapkan standar pengembangan, dan mengevaluasi keputusan agar pekerjaan tim sejalan dengan tujuan bisnis.</dd>
+          </div>
+          <div>
+            <dt>Arsitektur sistem</dt>
+            <dd>Merancang aplikasi, integrasi layanan, alur data, dan sistem terdistribusi yang dapat berkembang sesuai kebutuhan.</dd>
+          </div>
+          <div>
+            <dt>Pengembangan full-stack</dt>
+            <dd>Membangun aplikasi dari antarmuka dan backend hingga basis data, API, dan infrastruktur.</dd>
+          </div>
+          <div>
+            <dt>Rekayasa produk</dt>
+            <dd>Menerjemahkan kebutuhan bisnis menjadi rencana fitur dan keputusan teknis yang dapat dijalankan tim.</dd>
+          </div>
+          <div>
+            <dt>Keandalan &amp; optimasi perangkat lunak</dt>
+            <dd>Meningkatkan performa, keamanan, observabilitas, proses deployment, dan stabilitas operasional.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="karya" class="portfolio section" aria-labelledby="portfolio-title">
+      <div class="container">
+        <div class="section-grid portfolio-heading" data-reveal>
+          <div>
+            <p class="eyebrow"><span class="dot"></span> Portofolio</p>
+            <h2 id="portfolio-title">Karya <em>pilihan.</em></h2>
+          </div>
+          <p class="body-copy">Proyek aktif dan terdahulu di bidang perhotelan, pasar modal, hiburan, dan media digital. Gambar proyek berupa ilustrasi konsep.</p>
+        </div>
+        <div class="portfolio-toolbar" hidden>
+          <div class="project-filters" role="group" aria-label="Filter proyek">
+            <button type="button" data-filter="all" aria-pressed="true" aria-controls="project-list">Semua proyek</button>
+            <button type="button" data-filter="past" aria-pressed="false" aria-controls="project-list">Proyek terdahulu</button>
+            <button type="button" data-filter="hospitality" aria-pressed="false" aria-controls="project-list">Perhotelan</button>
+            <button type="button" data-filter="engineering" aria-pressed="false" aria-controls="project-list">Inisiatif teknis</button>
+          </div>
+          <div class="portfolio-controls" role="group" aria-label="Navigasi slide proyek">
+            <p class="project-results" id="project-results" role="status"></p>
+            <button class="slide-button" type="button" data-slide="-1" aria-label="Proyek sebelumnya" aria-controls="project-list">←</button>
+            <button class="slide-button" type="button" data-slide="1" aria-label="Proyek berikutnya" aria-controls="project-list">→</button>
+          </div>
+        </div>
+        <div class="project-list" id="project-list" role="region" aria-label="Slide portofolio" tabindex="0">
+          <article class="project project-featured" aria-labelledby="padma-title" data-category="hospitality">
+            <figure class="project-image">
+              <img src="../assets/projects/padma.webp" width="640" height="430" alt="Laptop dan ponsel menampilkan konsep pemesanan hotel di teras resor" loading="lazy" decoding="async">
+            </figure>
+            <div class="project-content">
+              <p class="project-status">Proyek aktif</p>
+              <h3 id="padma-title">Padma Booking Engine &amp; Hospitality Ecosystem</h3>
+              <p class="project-overview">Tamu dapat memesan langsung di berbagai properti Padma. Ketersediaan kamar, tarif, pembayaran, dan program loyalitas terhubung dengan sistem yang dipakai hotel untuk mengelola masa inap.</p>
+              <ul class="tags" aria-label="Teknologi"><li>Next.js</li><li>NestJS</li><li>PostgreSQL</li><li>AWS</li><li>Kubernetes</li></ul>
+              <details class="project-details">
+                <summary>Detail proyek <span class="expand" aria-hidden="true"></span></summary>
+                <p>Saya memimpin desain API untuk reservasi dan inventaris kamar, serta menentukan cara API tersebut terhubung ke sistem manajemen hotel, agen perjalanan online, layanan pembayaran, dan program loyalitas.</p>
+              </details>
+            </div>
+          </article>
+          <article class="project" aria-labelledby="analytics-title" data-category="engineering">
+            <figure class="project-image">
+              <img src="../assets/projects/analytics.webp" width="640" height="430" alt="Dasbor analitik pada monitor desktop" loading="lazy" decoding="async">
+            </figure>
+            <div class="project-content">
+              <p class="project-status">Inisiatif berjalan</p>
+              <h3 id="analytics-title">Analitik Pemasaran &amp; Pelacakan Konversi</h3>
+              <p class="project-overview">Pelacakan konversi reservasi di web dan aplikasi seluler, dengan pemeriksaan persetujuan pengguna.</p>
+              <ul class="tags" aria-label="Teknologi"><li>GA4</li><li>Meta Conversions API</li><li>Google Ads</li></ul>
+              <details class="project-details">
+                <summary>Detail proyek <span class="expand" aria-hidden="true"></span></summary>
+                <p>Saya mengerjakan pengiriman data reservasi dari server ke GA4, Meta, dan Google Ads. Satu konversi tetap dihitung sekali meskipun datanya datang dari beberapa sumber.</p>
+              </details>
+            </div>
+          </article>
+          <article class="project" id="hospitality-pos" aria-labelledby="hospitality-pos-title" data-category="hospitality">
+            <figure class="project-image">
+              <img src="../assets/projects/hospitality-pos.webp?v=high-res" width="1296" height="864" alt="Ilustrasi terminal kasir di konter spa dan ritel" loading="lazy" decoding="async">
+            </figure>
+            <div class="project-content">
+              <p class="project-status">Pengembangan produk · Perhotelan</p>
+              <h3 id="hospitality-pos-title">Sistem POS Perhotelan Multi-tenant</h3>
+              <p class="project-overview">Platform bersama untuk operasional KSD, spa, dan ritel yang dikembangkan dari POSKey dan sistem pengelolaan inventaris.</p>
+              <ul class="tags" aria-label="Topik proyek"><li>Multi-tenant</li><li>Sistem kasir</li><li>Inventaris</li></ul>
+              <details class="project-details">
+                <summary>Detail proyek <span class="expand" aria-hidden="true"></span></summary>
+                <p>Saya mengerjakan produk dan arsitekturnya, termasuk pemisahan data dan pengaturan setiap tenant. Cakupannya meliputi kasir, stok, reservasi spa, penjualan ritel, dan pelaporan.</p>
+              </details>
+            </div>
+          </article>
+          <article class="project" aria-labelledby="bvcs-title" data-category="engineering">
+            <figure class="project-image">
+              <img src="../assets/projects/bvcs.webp" width="640" height="430" alt="Lorong pusat data dengan deretan rak server" loading="lazy" decoding="async">
+            </figure>
+            <div class="project-content">
+              <p class="project-status">Kajian &amp; perencanaan</p>
+              <h3 id="bvcs-title">Modernisasi Aplikasi Perusahaan — BVCS</h3>
+              <p class="project-overview">Kajian untuk meningkatkan versi aplikasi Laravel lama dan menjalankannya dengan Docker.</p>
+              <ul class="tags" aria-label="Teknologi"><li>Laravel</li><li>PHP</li><li>Docker</li></ul>
+              <details class="project-details">
+                <summary>Detail proyek <span class="expand" aria-hidden="true"></span></summary>
+                <p>Saya mengkaji opsi pembaruan PHP dan Laravel, memeriksa dependensi yang kompatibel, dan meninjau persyaratan keamanan serta deployment.</p>
+              </details>
+            </div>
+          </article>
+          <article class="project" id="cinepoint" aria-labelledby="cinepoint-title" data-category="engineering past">
+            <figure class="project-image">
+              <img src="../assets/projects/cinepoint.webp?v=high-res" width="1296" height="864" alt="Ilustrasi dasbor konten bioskop di samping deretan kursi teater" loading="lazy" decoding="async">
+            </figure>
+            <div class="project-content">
+              <p class="project-status">Proyek terdahulu · Hiburan</p>
+              <h3 id="cinepoint-title">Cinepoint</h3>
+              <p class="project-overview">Cinepoint memerlukan integrasi backend untuk aplikasi seluler dan sistem pengelolaan kontennya.</p>
+              <ul class="tags" aria-label="Topik proyek"><li>API backend</li><li>Integrasi CMS</li><li>Crawler web</li></ul>
+              <details class="project-details">
+                <summary>Detail proyek <span class="expand" aria-hidden="true"></span></summary>
+                <p>Saya membangun dan memelihara API bersama tim aplikasi seluler dan CMS. Saya juga menulis crawler untuk mengotomatisasi pengumpulan data.</p>
+              </details>
+            </div>
+          </article>
+          <article class="project" id="fpre" aria-labelledby="fpre-title" data-category="engineering past">
+            <figure class="project-image">
+              <img src="../assets/projects/fpre.webp?v=high-res" width="1296" height="864" alt="Ilustrasi formulir pendaftaran digital dan layar verifikasi identitas" loading="lazy" decoding="async">
+            </figure>
+            <div class="project-content">
+              <p class="project-status">Proyek terdahulu · Pasar modal</p>
+              <h3 id="fpre-title">Sistem FPRE &amp; e-KYC</h3>
+              <p class="project-overview">Formulir online untuk membuka rekening efek dan memverifikasi identitas pemohon.</p>
+              <ul class="tags" aria-label="Topik proyek"><li>Dukcapil</li><li>KSEI</li><li>e-KYC</li></ul>
+              <details class="project-details">
+                <summary>Detail proyek <span class="expand" aria-hidden="true"></span></summary>
+                <p>Saya memimpin tim yang membangun Form Pembukaan Rekening Efek dan menghubungkannya dengan Dukcapil, KSEI, serta penyedia e-KYC.</p>
+              </details>
+            </div>
+          </article>
+          <article class="project" id="kompas-foto" aria-labelledby="kompas-foto-title" data-category="engineering past">
+            <figure class="project-image">
+              <img src="../assets/projects/kompas-foto.webp?v=high-res" width="1296" height="864" alt="Ilustrasi foto editorial yang disesuaikan untuk desktop dan ponsel" loading="lazy" decoding="async">
+            </figure>
+            <div class="project-content">
+              <p class="project-status">Proyek terdahulu · Media digital</p>
+              <h3 id="kompas-foto-title">Kompas Foto</h3>
+              <p class="project-overview">Situs foto menyajikan versi gambar yang sesuai untuk berbagai perangkat.</p>
+              <ul class="tags" aria-label="Topik proyek"><li>Pemrosesan gambar</li><li>Distribusi aset</li></ul>
+              <details class="project-details">
+                <summary>Detail proyek <span class="expand" aria-hidden="true"></span></summary>
+                <p>Saya membangun engine untuk foto.kompas.com yang membuat gambar dengan berbagai ukuran dan kualitas, lalu memilih versi berdasarkan perangkat yang mengaksesnya.</p>
+              </details>
+            </div>
+          </article>
+          <article class="project" id="video-generator" aria-labelledby="video-generator-title" data-category="engineering past">
+            <figure class="project-image">
+              <img src="../assets/projects/video-generator.webp?v=high-res" width="1296" height="864" alt="Ilustrasi ruang kerja pemrosesan video dengan laptop dan monitor pratinjau" loading="lazy" decoding="async">
+            </figure>
+            <div class="project-content">
+              <p class="project-status">Proyek terdahulu · Pemrosesan video</p>
+              <h3 id="video-generator-title">Video Generator Engine</h3>
+              <p class="project-overview">Alur publikasi video ke YouTube dan Dailymotion.</p>
+              <ul class="tags" aria-label="Topik proyek"><li>Python</li><li>YouTube</li><li>Dailymotion</li></ul>
+              <details class="project-details">
+                <summary>Detail proyek <span class="expand" aria-hidden="true"></span></summary>
+                <p>Saya menulis engine Python yang menerima video sumber, melakukan transcoding, lalu mengirim hasilnya ke kedua platform.</p>
+              </details>
+            </div>
+          </article>
+          <article class="project" aria-labelledby="inventory-title" data-category="engineering past">
+            <figure class="project-image">
+              <img src="../assets/projects/inventory.webp" width="640" height="430" alt="Tablet inventaris di lorong gudang" loading="lazy" decoding="async">
+            </figure>
+            <div class="project-content">
+              <p class="project-status">Proyek terdahulu · Inventaris</p>
+              <h3 id="inventory-title">Pengelolaan Inventaris Multi-lokasi</h3>
+              <p class="project-overview">Sistem untuk melihat stok di tiap lokasi dan melacak perpindahan barang antarlokasi.</p>
+              <details class="project-details">
+                <summary>Detail proyek <span class="expand" aria-hidden="true"></span></summary>
+                <p>Saya mengerjakan alur pencatatan transfer, penghitungan stok, dan pembuatan laporan. Alur tersebut menjadi dasar inventaris pada platform perhotelan multi-tenant.</p>
+              </details>
+            </div>
+          </article>
+          <article class="project" aria-labelledby="poskey-title" data-category="hospitality past">
+            <figure class="project-image">
+              <img src="../assets/projects/poskey.webp" width="640" height="430" alt="Terminal kasir layar sentuh di konter hotel" loading="lazy" decoding="async">
+            </figure>
+            <div class="project-content">
+              <p class="project-status">Proyek terdahulu · Sistem kasir</p>
+              <h3 id="poskey-title">POSKey</h3>
+              <p class="project-overview">Platform kasir perhotelan yang menghubungkan penjualan, tagihan, dan pembayaran dengan inventaris.</p>
+              <ul class="tags" aria-label="Teknologi"><li>Electron</li><li>SQLite</li><li>NestJS</li><li>PostgreSQL</li></ul>
+              <details class="project-details">
+                <summary>Detail proyek <span class="expand" aria-hidden="true"></span></summary>
+                <p>Saya mengerjakan desain local-first pada POSKey. Alur transaksinya menjadi fondasi platform perhotelan multi-tenant.</p>
+              </details>
+            </div>
+          </article>
+          <article class="project" aria-labelledby="standards-title" data-category="engineering">
+            <figure class="project-image">
+              <img src="../assets/projects/standards.webp" width="640" height="430" alt="Kode di layar laptop di samping catatan teknis" loading="lazy" decoding="async">
+            </figure>
+            <div class="project-content">
+              <p class="project-status">Inisiatif dokumentasi</p>
+              <h3 id="standards-title">Standar Rekayasa Perangkat Lunak</h3>
+              <p class="project-overview">Panduan tim untuk membangun dan meninjau layanan.</p>
+              <details class="project-details">
+                <summary>Detail proyek <span class="expand" aria-hidden="true"></span></summary>
+                <p>Panduan ini mencakup penamaan endpoint, kontrak API, penanganan error, logging, basis data, keamanan, dan pengujian.</p>
+              </details>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="keahlian" class="container section" aria-labelledby="expertise-title">
+      <div class="section-grid" data-reveal>
+        <div>
+          <p class="eyebrow"><span class="dot"></span> Keahlian</p>
+          <h2 id="expertise-title">Cara saya <em>bekerja.</em></h2>
+          <p class="body-copy skills-intro">Saya mulai dengan melihat dampak perubahan pada layanan lain dan orang yang menggunakannya. Dari situ, saya menentukan prioritas serta kebutuhan keandalan, keamanan, dan performa.</p>
+        </div>
+        <dl class="skills">
+          <div>
+            <dt>Arsitektur &amp; integrasi</dt>
+            <dd>Sistem multi-tenant, REST API, PMS, OTA, pembayaran, dan desain local-first.</dd>
+          </div>
+          <div>
+            <dt>Pengembangan full-stack</dt>
+            <dd>TypeScript, Node.js, NestJS, Python, PHP/Laravel, React, Next.js, Angular, PostgreSQL, MySQL, MongoDB, Redis/Valkey, dan SQLite.</dd>
+          </div>
+          <div>
+            <dt>Cloud &amp; keandalan sistem</dt>
+            <dd>AWS, Docker, Kubernetes, CI/CD, serta observabilitas dengan Elastic APM, Kibana, SigNoz, dan CloudWatch.</dd>
+          </div>
+          <div>
+            <dt>Praktik pengembangan</dt>
+            <dd>Peninjauan kode, pengujian, keamanan, dokumentasi teknis, dan penanganan masalah di produksi.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="kontak" class="contact">
+      <div class="container contact-inner" data-reveal>
+        <div>
+          <p class="eyebrow"><span class="dot"></span> Kontak</p>
+          <h2>Mari <em>terhubung.</em></h2>
+          <p>Hubungi saya di LinkedIn untuk berdiskusi tentang rekayasa perangkat lunak, teknologi perhotelan, atau kolaborasi.</p>
+        </div>
+        <a class="button contact-button" href="https://www.linkedin.com/in/sabbana-azmi-33076673/">Hubungi via LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="project-dialog" id="project-dialog" aria-labelledby="project-dialog-title">
+    <div class="project-dialog-toolbar">
+      <button type="button" class="project-dialog-close" aria-label="Tutup detail proyek" autofocus>×</button>
+    </div>
+    <div class="project-dialog-layout">
+      <div class="project-dialog-visual"></div>
+      <div class="project-dialog-copy">
+        <p class="project-status"></p>
+        <h2 id="project-dialog-title"></h2>
+        <p class="project-dialog-overview"></p>
+        <p class="project-dialog-detail"></p>
+        <div class="project-dialog-tags"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="container footer">
+    <p>© Sabbana Azmi</p>
+    <a class="text-link" href="#atas">Kembali ke atas <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>
