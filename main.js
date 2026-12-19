@@ -122,7 +122,7 @@ filters.addEventListener('click', event => {
   filterButtons.forEach(option => option.setAttribute('aria-pressed', String(option === button)));
 
   const visible = projects.filter(project => {
-    project.hidden = filter !== 'all' && project.dataset.category !== filter;
+    project.hidden = filter !== 'all' && !project.dataset.category.split(' ').includes(filter);
     return !project.hidden;
   });
   visible.forEach((project, index) => {
