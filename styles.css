@@ -937,29 +937,26 @@ body:has(.project-dialog[open]) { overflow: hidden; }
 }
 .tools-list li {
   display: grid;
-  flex: 0 0 5.6rem;
-  justify-items: center;
-  align-content: center;
-  gap: .3rem;
-  min-height: 4.7rem;
-  padding: .35rem;
-  border: 1px solid var(--line);
+  flex: 0 0 4.25rem;
+  place-items: center;
+  min-height: 4.5rem;
   border-radius: .55rem;
-  background: var(--tint);
-  color: var(--ink);
-  font-size: .72rem;
-  font-weight: 650;
-  white-space: nowrap;
+  transition: background-color .25s var(--ease);
 }
 .tools-list img {
   display: block;
-  width: 34px;
-  height: 34px;
+  width: 40px;
+  height: 40px;
   object-fit: contain;
-  padding: 4px;
-  border-radius: .32rem;
-  background: #fff;
+  filter: grayscale(1) opacity(.68);
+  transition: filter .25s var(--ease);
 }
+:root[data-theme="dark"] .tools-list img {
+  filter: grayscale(1) brightness(0) invert(.83) opacity(.79);
+}
+.tools-list li:is(:hover, :active) { background: var(--tint); }
+:root[data-theme="dark"] .tools-list li:is(:hover, :active) { background: var(--lavender); }
+:root .tools-list li:is(:hover, :active) img { filter: none; }
 .tool-wheel {
   position: absolute;
   bottom: .05rem;
