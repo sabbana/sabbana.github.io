@@ -815,153 +815,100 @@ body:has(.project-dialog[open]) { overflow: hidden; }
   cursor: pointer;
 }
 .tools-motion:hover { background: var(--surface-hover); }
-.tool-haul {
-  --wagon: var(--blue);
-  --wheel: var(--ink);
-  --wheel-size: clamp(2rem, 4vw, 2.8rem);
-  --trail-width: clamp(2.65rem, 8vw, 6rem);
+.tools-puzzle-frame {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) var(--trail-width);
-  align-items: end;
-  isolation: isolate;
-  position: relative;
-  padding: clamp(.6rem, 2vw, 1.7rem);
+  place-items: center;
+  overflow: clip;
+  padding: clamp(1.8rem, 5vw, 4rem) clamp(1.15rem, 4vw, 3rem);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--tint);
+  background: #d9dbee;
 }
-.tool-haul::after {
-  position: absolute;
-  z-index: -1;
-  right: clamp(.6rem, 2vw, 1.7rem);
-  bottom: clamp(.6rem, 2vw, 1.7rem);
-  left: clamp(.6rem, 2vw, 1.7rem);
-  height: 1px;
-  background: var(--line);
-  content: "";
-}
-.tool-worker {
-  position: relative;
-  width: clamp(3.7rem, 10vw, 7.4rem);
-  aspect-ratio: 3 / 4;
-}
-.worker-sprite {
-  width: 100%;
-  height: 100%;
-  background: url("assets/tools/worker-walk.webp") 0 0 / 400% 100% no-repeat;
-}
-.tool-worker::after {
-  position: absolute;
-  z-index: -1;
-  top: 49%;
-  right: -.25rem;
-  left: 84%;
-  height: 2px;
-  background: var(--wagon);
-  transform: rotate(13deg);
-  transform-origin: left;
-  content: "";
-}
-.tool-cart {
-  position: relative;
-  min-width: 0;
-  padding-bottom: calc(var(--wheel-size) - .42rem);
-}
-.tool-laggard {
+:root[data-theme="dark"] .tools-puzzle-frame { background: var(--tint); }
+.tools-puzzle {
+  --puzzle-gap: 3px;
+  --puzzle-notch: clamp(.7rem, 1.6vw, 1rem);
+  --puzzle-tab: calc(var(--puzzle-notch) - var(--puzzle-gap));
   display: grid;
-  place-items: center;
-  justify-self: end;
-  width: clamp(1.9rem, 4vw, 3rem);
-  aspect-ratio: 1;
-  margin-bottom: .22rem;
-  border: 1px solid var(--line);
-  border-radius: .5rem;
-  background: var(--surface);
-  color: var(--muted);
-  font: 700 clamp(.95rem, 2.3vw, 1.55rem)/1 monospace;
-  transform: rotate(-9deg);
-  transition: color .2s var(--ease), background-color .2s var(--ease);
-}
-.tool-laggard:is(:hover, :focus-visible) { background: var(--action); color: var(--on-action); }
-.tools-window {
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-bottom: .38rem solid var(--wagon);
-  border-radius: .8rem .8rem .45rem .45rem;
-  background: var(--surface);
-}
-.tools-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .5rem;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--puzzle-gap);
+  width: min(100%, 41rem);
   margin: 0;
-  padding: .55rem;
+  padding: 0;
   list-style: none;
 }
-.tools-list li {
-  display: grid;
-  flex: 0 0 4.25rem;
-  place-items: center;
-  min-height: 4.5rem;
-  border-radius: .55rem;
-  transition: background-color .25s var(--ease);
+.tools-puzzle .puzzle-piece {
+  --piece-color: var(--surface);
+  --piece-entry: -18% -23%;
+  --piece-angle: -10deg;
+  --piece-delay: .3s;
+  --socket-top: 50% 0;
+  --socket-left: 0 50%;
+  aspect-ratio: 1.18;
+  padding: .9rem;
+  color: var(--muted);
 }
-.tools-list img {
-  display: block;
-  width: 40px;
-  height: 40px;
-  object-fit: contain;
-  filter: grayscale(1) opacity(.68);
+.tools-puzzle .puzzle-piece:nth-child(3n + 2) {
+  --piece-color: var(--media-bg);
+  --piece-entry: 10% 25%;
+  --piece-angle: 13deg;
+  --piece-delay: .48s;
+}
+.tools-puzzle .puzzle-piece:nth-child(3n) {
+  --piece-color: var(--surface-hover);
+  --piece-entry: 22% -19%;
+  --piece-angle: -15deg;
+  --piece-delay: .62s;
+}
+.tools-puzzle .puzzle-piece:nth-child(5n) {
+  --piece-angle: 360deg;
+  --piece-delay: .78s;
+}
+.tools-puzzle .puzzle-piece:last-child {
+  --piece-color: var(--lavender);
+  --piece-entry: 36% 29%;
+  --piece-angle: -360deg;
+  --piece-delay: .85s;
+}
+.tools-puzzle img {
+  width: clamp(28px, 5vw, 43px);
+  height: auto;
+  filter: grayscale(1) opacity(.7);
   transition: filter .25s var(--ease);
 }
-:root[data-theme="dark"] .tools-list img {
-  filter: grayscale(1) brightness(0) invert(.83) opacity(.79);
+:root[data-theme="dark"] .tools-puzzle img {
+  filter: grayscale(1) invert(1) contrast(.64) brightness(1.2);
 }
-.tools-list li:is(:hover, :active) { background: var(--tint); }
-:root[data-theme="dark"] .tools-list li:is(:hover, :active) { background: var(--lavender); }
-:root .tools-list li:is(:hover, :active) img { filter: none; }
-.tool-wheel {
-  position: absolute;
-  bottom: .05rem;
-  width: var(--wheel-size);
-  aspect-ratio: 1;
-  border: .28rem solid var(--wheel);
-  border-radius: 50%;
-  background: conic-gradient(from 35deg, var(--wheel) 0deg 18deg, var(--tint) 18deg 90deg,
-    var(--wheel) 90deg 108deg, var(--tint) 108deg 180deg, var(--wheel) 180deg 198deg,
-    var(--tint) 198deg 270deg, var(--wheel) 270deg 288deg, var(--tint) 288deg);
+.tools-puzzle .puzzle-piece:is(:hover, :active) { --piece-color: var(--surface-hover); }
+:root[data-theme="dark"] .tools-puzzle .puzzle-piece:is(:hover, :active) { --piece-color: var(--lavender); }
+:root .tools-puzzle .puzzle-piece:is(:hover, :active) img { filter: none; }
+.tool-codex {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--navy);
+  font: 750 clamp(1.3rem, 3vw, 2rem)/1 monospace;
 }
-.tool-wheel::after {
-  position: absolute;
-  inset: 35%;
-  border-radius: 50%;
-  background: var(--wheel);
-  content: "";
-}
-.tool-wheel-front { left: 12%; }
-.tool-wheel-rear { right: 12%; }
+.tool-codex:focus-visible { outline-offset: 0; }
 
+@media (min-width: 681px) {
+  .tools-puzzle .puzzle-piece:nth-child(6n + 1) { --socket-left: initial; }
+  .tools-puzzle .puzzle-piece:nth-child(-n + 6) { --socket-top: initial; }
+  .tools-puzzle .puzzle-piece:is(:nth-child(6n), :last-child) .tab-right { display: none; }
+  .tools-puzzle .puzzle-piece:nth-last-child(-n + 6) .tab-down { display: none; }
+}
+@media (max-width: 680px) {
+  .tools-puzzle { grid-template-columns: repeat(3, minmax(0, 1fr)); width: min(100%, 20rem); }
+  .tools-puzzle .puzzle-piece:nth-child(3n + 1) { --socket-left: initial; }
+  .tools-puzzle .puzzle-piece:nth-child(-n + 3) { --socket-top: initial; }
+  .tools-puzzle .puzzle-piece:is(:nth-child(3n), :last-child) .tab-right { display: none; }
+  .tools-puzzle .puzzle-piece:nth-last-child(-n + 3) .tab-down { display: none; }
+}
 @media (prefers-reduced-motion: no-preference) {
-  .tool-haul.is-moving .tools-belt {
-    display: flex;
-    width: max-content;
-    animation: tools-roll 54s linear infinite;
+  .tools-puzzle.has-entered .puzzle-piece {
+    animation: puzzle-connect 9s var(--piece-delay) infinite both;
   }
-  .tool-haul.is-moving .tools-list { flex-wrap: nowrap; }
-  .tool-haul.is-moving .tools-list[aria-hidden] { display: flex; }
-  .tool-haul.is-moving .worker-sprite { animation: worker-walk .94s steps(4, jump-none) infinite; }
-  .tool-haul.is-moving .tool-wheel { animation: wagon-wheel 3s linear infinite; }
-  .tool-haul.is-moving .tool-laggard { animation: trail-behind 3.4s var(--ease) infinite; }
-  .tool-haul.is-paused :is(.tools-belt, .worker-sprite, .tool-wheel, .tool-laggard) { animation-play-state: paused; }
+  .tools-puzzle.is-paused .puzzle-piece { animation-play-state: paused; }
+  .tools-puzzle:focus-within .puzzle-piece { animation: none; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .tools-list[aria-hidden] { display: none; }
-}
-@keyframes tools-roll { to { transform: translateX(-50%); } }
-@keyframes worker-walk { to { background-position-x: 100%; } }
-@keyframes trail-behind {
-  0%, 100% { transform: translate(0, 0) rotate(-9deg); }
-  45% { transform: translate(-24%, -.22rem) rotate(5deg); }
-  70% { transform: translate(-8%, 0) rotate(-4deg); }
-}
-@keyframes wagon-wheel { to { transform: rotate(-360deg); } }

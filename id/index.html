@@ -31,8 +31,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&amp;family=Space+Grotesk:wght@400..700&amp;display=swap">
-  <link rel="stylesheet" href="../styles.css?v=cart-walk-cycle">
-  <script src="../main.js?v=tools-cart" defer></script>
+  <link rel="stylesheet" href="../styles.css?v=tools-puzzle">
+  <script src="../main.js?v=tools-puzzle" defer></script>
   <title>Sabbana Azmi — Technical Lead &amp; Software Engineer</title>
 </head>
 <body id="atas">
@@ -352,39 +352,28 @@
     <section id="tools" class="container section tools-section" aria-labelledby="tools-title">
       <div class="tools-heading">
         <h2 id="tools-title">Alat yang saya <em>gunakan.</em></h2>
-        <button type="button" class="tools-motion" aria-controls="tool-haul" hidden>Jeda animasi</button>
+        <button type="button" class="tools-motion" aria-controls="tools-puzzle" hidden>Jeda animasi</button>
       </div>
-      <div class="tool-haul" id="tool-haul">
-        <div class="tool-worker" aria-hidden="true"><div class="worker-sprite"></div></div>
-        <div class="tool-cart">
-          <div class="tools-window">
-            <div class="tools-belt">
-              <ul class="tools-list">
-                <li><img src="../assets/tools/typescript.png" width="80" height="80" alt="TypeScript" loading="lazy" decoding="async"></li>
-                <li><img src="../assets/tools/nodejs.png" width="80" height="80" alt="Node.js" loading="lazy" decoding="async"></li>
-                <li><img src="../assets/tools/nestjs.png" width="80" height="80" alt="NestJS" loading="lazy" decoding="async"></li>
-                <li><img src="../assets/tools/python.png" width="80" height="80" alt="Python" loading="lazy" decoding="async"></li>
-                <li><img src="../assets/tools/laravel.png" width="80" height="80" alt="Laravel" loading="lazy" decoding="async"></li>
-                <li><img src="../assets/tools/react.png" width="80" height="80" alt="React" loading="lazy" decoding="async"></li>
-                <li><img src="../assets/tools/nextjs.png" width="80" height="80" alt="Next.js" loading="lazy" decoding="async"></li>
-                <li><img src="../assets/tools/angular.png" width="80" height="80" alt="Angular" loading="lazy" decoding="async"></li>
-                <li><img src="../assets/tools/postgresql.png" width="80" height="80" alt="PostgreSQL" loading="lazy" decoding="async"></li>
-                <li><img src="../assets/tools/mysql.png" width="80" height="80" alt="MySQL" loading="lazy" decoding="async"></li>
-                <li><img src="../assets/tools/mongodb.png" width="80" height="80" alt="MongoDB" loading="lazy" decoding="async"></li>
-                <li><img src="../assets/tools/redis.png" width="80" height="80" alt="Redis" loading="lazy" decoding="async"></li>
-                <li><img src="../assets/tools/sqlite.png" width="80" height="80" alt="SQLite" loading="lazy" decoding="async"></li>
-                <li><img src="../assets/tools/amazonwebservices.png" width="80" height="80" alt="AWS" loading="lazy" decoding="async"></li>
-                <li><img src="../assets/tools/docker.png" width="80" height="80" alt="Docker" loading="lazy" decoding="async"></li>
-                <li><img src="../assets/tools/kubernetes.png" width="80" height="80" alt="Kubernetes" loading="lazy" decoding="async"></li>
-              </ul>
-            </div>
-          </div>
-          <span class="tool-wheel tool-wheel-front" aria-hidden="true"></span>
-          <span class="tool-wheel tool-wheel-rear" aria-hidden="true"></span>
-        </div>
-        <a class="tool-laggard" href="https://openai.com/codex/" aria-label="Codex" title="Codex">
-          <span aria-hidden="true">›_</span>
-        </a>
+      <div class="tools-puzzle-frame">
+        <ul class="tools-puzzle" id="tools-puzzle" role="list">
+          <li class="puzzle-piece"><span class="puzzle-tab tab-right" aria-hidden="true"></span><span class="puzzle-tab tab-down" aria-hidden="true"></span><img src="../assets/tools/typescript.png" width="80" height="80" alt="TypeScript" loading="lazy" decoding="async"></li>
+          <li class="puzzle-piece"><span class="puzzle-tab tab-right" aria-hidden="true"></span><span class="puzzle-tab tab-down" aria-hidden="true"></span><img src="../assets/tools/nodejs.png" width="80" height="80" alt="Node.js" loading="lazy" decoding="async"></li>
+          <li class="puzzle-piece"><span class="puzzle-tab tab-right" aria-hidden="true"></span><span class="puzzle-tab tab-down" aria-hidden="true"></span><img src="../assets/tools/nestjs.png" width="80" height="80" alt="NestJS" loading="lazy" decoding="async"></li>
+          <li class="puzzle-piece"><span class="puzzle-tab tab-right" aria-hidden="true"></span><span class="puzzle-tab tab-down" aria-hidden="true"></span><img src="../assets/tools/python.png" width="80" height="80" alt="Python" loading="lazy" decoding="async"></li>
+          <li class="puzzle-piece"><span class="puzzle-tab tab-right" aria-hidden="true"></span><span class="puzzle-tab tab-down" aria-hidden="true"></span><img src="../assets/tools/laravel.png" width="80" height="80" alt="Laravel" loading="lazy" decoding="async"></li>
+          <li class="puzzle-piece"><span class="puzzle-tab tab-right" aria-hidden="true"></span><span class="puzzle-tab tab-down" aria-hidden="true"></span><img src="../assets/tools/react.png" width="80" height="80" alt="React" loading="lazy" decoding="async"></li>
+          <li class="puzzle-piece"><span class="puzzle-tab tab-right" aria-hidden="true"></span><span class="puzzle-tab tab-down" aria-hidden="true"></span><img src="../assets/tools/nextjs.png" width="80" height="80" alt="Next.js" loading="lazy" decoding="async"></li>
+          <li class="puzzle-piece"><span class="puzzle-tab tab-right" aria-hidden="true"></span><span class="puzzle-tab tab-down" aria-hidden="true"></span><img src="../assets/tools/angular.png" width="80" height="80" alt="Angular" loading="lazy" decoding="async"></li>
+          <li class="puzzle-piece"><span class="puzzle-tab tab-right" aria-hidden="true"></span><span class="puzzle-tab tab-down" aria-hidden="true"></span><img src="../assets/tools/postgresql.png" width="80" height="80" alt="PostgreSQL" loading="lazy" decoding="async"></li>
+          <li class="puzzle-piece"><span class="puzzle-tab tab-right" aria-hidden="true"></span><span class="puzzle-tab tab-down" aria-hidden="true"></span><img src="../assets/tools/mysql.png" width="80" height="80" alt="MySQL" loading="lazy" decoding="async"></li>
+          <li class="puzzle-piece"><span class="puzzle-tab tab-right" aria-hidden="true"></span><span class="puzzle-tab tab-down" aria-hidden="true"></span><img src="../assets/tools/mongodb.png" width="80" height="80" alt="MongoDB" loading="lazy" decoding="async"></li>
+          <li class="puzzle-piece"><span class="puzzle-tab tab-right" aria-hidden="true"></span><span class="puzzle-tab tab-down" aria-hidden="true"></span><img src="../assets/tools/redis.png" width="80" height="80" alt="Redis" loading="lazy" decoding="async"></li>
+          <li class="puzzle-piece"><span class="puzzle-tab tab-right" aria-hidden="true"></span><span class="puzzle-tab tab-down" aria-hidden="true"></span><img src="../assets/tools/sqlite.png" width="80" height="80" alt="SQLite" loading="lazy" decoding="async"></li>
+          <li class="puzzle-piece"><span class="puzzle-tab tab-right" aria-hidden="true"></span><span class="puzzle-tab tab-down" aria-hidden="true"></span><img src="../assets/tools/amazonwebservices.png" width="80" height="80" alt="AWS" loading="lazy" decoding="async"></li>
+          <li class="puzzle-piece"><span class="puzzle-tab tab-right" aria-hidden="true"></span><span class="puzzle-tab tab-down" aria-hidden="true"></span><img src="../assets/tools/docker.png" width="80" height="80" alt="Docker" loading="lazy" decoding="async"></li>
+          <li class="puzzle-piece"><span class="puzzle-tab tab-right" aria-hidden="true"></span><span class="puzzle-tab tab-down" aria-hidden="true"></span><img src="../assets/tools/kubernetes.png" width="80" height="80" alt="Kubernetes" loading="lazy" decoding="async"></li>
+          <li class="puzzle-piece"><span class="puzzle-tab tab-right" aria-hidden="true"></span><span class="puzzle-tab tab-down" aria-hidden="true"></span><a class="tool-codex" href="https://openai.com/codex/" aria-label="Codex" title="Codex"><span aria-hidden="true">›_</span></a></li>
+        </ul>
       </div>
     </section>
 

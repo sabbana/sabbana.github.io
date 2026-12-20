@@ -292,20 +292,22 @@ if (typeof projectDialog.showModal === 'function') {
   projectDialog.addEventListener('close', () => opener?.focus({ preventScroll: true }));
 }
 
-const toolHaul = document.querySelector('.tool-haul');
+const toolsPuzzle = document.querySelector('.tools-puzzle');
 const toolsMotion = document.querySelector('.tools-motion');
-const toolsList = toolHaul.querySelector('.tools-list');
-const repeatedTools = toolsList.cloneNode(true);
-repeatedTools.setAttribute('aria-hidden', 'true');
-toolsList.after(repeatedTools);
+
+new IntersectionObserver(([entry], observer) => {
+  if (!entry.isIntersecting) return;
+
+  toolsPuzzle.classList.add('has-entered');
+  observer.disconnect();
+}, { threshold: .2 }).observe(toolsPuzzle);
 
 function syncToolMotion() {
   toolsMotion.hidden = reducedMotion.matches;
-  toolHaul.classList.toggle('is-moving', !reducedMotion.matches);
 }
 
 toolsMotion.addEventListener('click', () => {
-  const paused = toolHaul.classList.toggle('is-paused');
+  const paused = toolsPuzzle.classList.toggle('is-paused');
   toolsMotion.textContent = indonesian
     ? (paused ? 'Lanjutkan animasi' : 'Jeda animasi')
     : (paused ? 'Resume motion' : 'Pause motion');
